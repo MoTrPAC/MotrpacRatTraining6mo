@@ -247,7 +247,7 @@ transcript_call_outliers = function(tissues){
 #' 
 #' @param tissues character vector of tissue abbreviations for which to call ATAC-seq outliers, 
 #'   one of "BAT", "HEART", "HIPPOC", "KIDNEY", "LIVER", "LUNG", "SKM-GN", "WAT-SC" 
-#' @param scratchdir character, local directory in which to download data from Google Cloud Storage. 
+#' @param scratchdir character, local directory in which to download data from the MoTrPAC CDN. 
 #'   Current working directory by default.
 #' 
 #' @return NULL if there are no outliers, or a data frame with three columns and one row per outlier:

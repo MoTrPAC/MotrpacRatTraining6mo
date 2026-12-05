@@ -12,14 +12,14 @@ load_epigen_da(tissue, assay, scratchdir = ".")
 \item{assay}{character, one of "METHYL" (RRBS) or "ATAC"}
 
 \item{scratchdir}{character, local directory in which to download data from
-Google Cloud Storage. Current working directory by default.}
+the MoTrPAC CDN. Current working directory by default.}
 }
 \value{
 data frame. See \link{ATAC_DA} and \link{METHYL_DA} for details.
 }
 \description{
 Load ATAC or METHYL timewise differential analysis results for a tissue from
-Google Cloud Storage. See \link{ATAC_DA} and \link{METHYL_DA}
+the MoTrPAC CDN. See \link{ATAC_DA} and \link{METHYL_DA}
 for more details.
 }
 \examples{

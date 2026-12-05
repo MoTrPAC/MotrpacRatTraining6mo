@@ -226,7 +226,7 @@ Here is a brief summary of the kinds of data included in
 -   Mapping between various feature identifiers, i.e.,
     `FEATURE_TO_GENE`, `RAT_TO_HUMAN_GENE`\
 -   Ome-specific feature annotation, i.e., `METAB_FEATURE_ID_MAP`,
-    `METHYL_FEATURE_ANNOT` (GCP only), `ATAC_FEATURE_ANNOT` (GCP only)
+    `METHYL_FEATURE_ANNOT` (download only), `ATAC_FEATURE_ANNOT` (download only)
 -   Ome-specific sample-level metadata, i.e., `TRNSCRPT_META`,
     `ATAC_META`, `METHYL_META`, `IMMUNO_META`, `PHOSPHO_META`,
     `PROT_META`, `ACETYL_META`, `UBIQ_META`\
@@ -367,7 +367,8 @@ phenotypic data, and ome-specific sample metadata, covariates, and
 outliers associated with a given tissue.
 
 A few additional functions are provided to fetch epigenetic data from
-Google Cloud Storage:
+the MoTrPAC content delivery network (CDN),
+<https://dphqiv9oyjcoc.cloudfront.net/>:
 
 -   **load_methyl_raw_data():** Return the unfiltered raw counts for a
     given tissue.\
@@ -376,10 +377,10 @@ Google Cloud Storage:
 -   **load_atac_feature_annotation():** Return the ATAC feature
     annotation file.\
 -   **get_rdata_from_url():** If you know the URL for a specific RData
-    file in GCS, you can use this function to return the object using
+    file on the CDN, you can use this function to return the object using
     the `url` argument. Full URLs for all of the epigenetic data are
     available in the [README for the MotrpacRatTraining6moData
-    package](https://motrpac.github.io/MotrpacRatTraining6moData/#access-epigenomics-data-through-google-cloud-storage).
+    package](https://motrpac.github.io/MotrpacRatTraining6moData/#download-the-full-epigenomics-data).
 
 Finally, `list_available_data()` returns a list of all of the available
 data objects in the specified package.

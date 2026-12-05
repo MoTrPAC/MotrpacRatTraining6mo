@@ -4,20 +4,20 @@
 \alias{load_atac_feature_annotation}
 \title{Load ATAC feature annotation}
 \source{
-\url{https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/feature-annot/ATAC_FEATURE_ANNOT.rda}
+\url{https://dphqiv9oyjcoc.cloudfront.net/feature-annot/ATAC_FEATURE_ANNOT.rda}
 }
 \usage{
 load_atac_feature_annotation(scratchdir = ".")
 }
 \arguments{
 \item{scratchdir}{character, local directory in which to download data from
-Google Cloud Storage. Current working directory by default.}
+the MoTrPAC CDN. Current working directory by default.}
 }
 \value{
 data frame. See \link[MotrpacRatTraining6moData:ATAC_FEATURE_ANNOT]{MotrpacRatTraining6moData::ATAC_FEATURE_ANNOT} for details.
 }
 \description{
-Load ATAC feature annotation from Google Cloud Storage.
+Load ATAC feature annotation from the MoTrPAC CDN.
 See \link{ATAC_FEATURE_ANNOT} for more details.
 }
 \examples{

@@ -10,7 +10,7 @@ atac_call_outliers(tissues, scratchdir = ".")
 \item{tissues}{character vector of tissue abbreviations for which to call ATAC-seq outliers,
 one of "BAT", "HEART", "HIPPOC", "KIDNEY", "LIVER", "LUNG", "SKM-GN", "WAT-SC"}
 
-\item{scratchdir}{character, local directory in which to download data from Google Cloud Storage.
+\item{scratchdir}{character, local directory in which to download data from the MoTrPAC CDN.
 Current working directory by default.}
 }
 \value{

@@ -9,7 +9,7 @@
 #' @param outliers vector of viallabels to exclude during differential analysis. Defaults
 #'   to \code{[MotrpacRatTraining6moData::OUTLIERS]$viallabel}
 #' @param scratchdir character, local directory in which to download data from 
-#'   Google Cloud Storage. Current working directory by default. 
+#'   the MoTrPAC CDN. Current working directory by default. 
 #' @param rdata_outfile NULL or path in which to save eBayes objects in an RData file 
 #' @param overwrite boolean, whether to overwrite the file if \code{rdata_outfile} exists
 #' @param verbose boolean, whether to print messages
@@ -186,7 +186,7 @@ atac_training_da = function(tissue,
 #' @param outliers vector of viallabels to exclude during differential analysis. Defaults
 #'   to \code{\link[MotrpacRatTraining6moData]{OUTLIERS}$viallabel}
 #' @param scratchdir character, local directory in which to download data from 
-#'   Google Cloud Storage. Current working directory by default. 
+#'   the MoTrPAC CDN. Current working directory by default. 
 #' @param rdata_outfile NULL or path in which to save eBayes objects in an RData file 
 #' @param overwrite boolean, whether to overwrite the file if \code{rdata_outfile} exists
 #' @param verbose boolean, whether to print messages

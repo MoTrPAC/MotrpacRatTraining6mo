@@ -52,23 +52,23 @@ i.e. the matrix elements (on each column) correspond to probability values.
 }
 \examples{
 \dontrun{
-# Raw data by tissue are available as RData files in Google Cloud Storage with the following URLs:   
+# Raw data by tissue are available as RData files at the following URLs:   
 # Brown adipose:
-# https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/METHYL_BAT_RAW_DATA.rda
+# https://dphqiv9oyjcoc.cloudfront.net/epigen-rda/METHYL_BAT_RAW_DATA.rda
 # Heart: 
-# https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/METHYL_HEART_RAW_DATA.rda
+# https://dphqiv9oyjcoc.cloudfront.net/epigen-rda/METHYL_HEART_RAW_DATA.rda
 # Hippocampus: 
-# https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/METHYL_HIPPOC_RAW_DATA.rda
+# https://dphqiv9oyjcoc.cloudfront.net/epigen-rda/METHYL_HIPPOC_RAW_DATA.rda
 # Kidney: 
-# https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/METHYL_KIDNEY_RAW_DATA.rda
+# https://dphqiv9oyjcoc.cloudfront.net/epigen-rda/METHYL_KIDNEY_RAW_DATA.rda
 # Lung: 
-# https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/METHYL_LUNG_RAW_DATA.rda
+# https://dphqiv9oyjcoc.cloudfront.net/epigen-rda/METHYL_LUNG_RAW_DATA.rda
 # Liver: 
-# https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/METHYL_LIVER_RAW_DATA.rda
+# https://dphqiv9oyjcoc.cloudfront.net/epigen-rda/METHYL_LIVER_RAW_DATA.rda
 # Gastrocnemius: 
-# https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/METHYL_SKMGN_RAW_DATA.rda
+# https://dphqiv9oyjcoc.cloudfront.net/epigen-rda/METHYL_SKMGN_RAW_DATA.rda
 # White adipose: 
-# https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/METHYL_WATSC_RAW_DATA.rda
+# https://dphqiv9oyjcoc.cloudfront.net/epigen-rda/METHYL_WATSC_RAW_DATA.rda
 
 # load_methyl_raw_data() can be used to download data for a tissue, e.g.,
 # download the gastrocnemius data and load the data object into this session:

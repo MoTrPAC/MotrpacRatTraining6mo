@@ -24,7 +24,7 @@ Use the upstream differential analysis results if \code{FALSE}.
 \code{TRUE} by default.}
 
 \item{include_epigen}{bool, whether to include the full ATAC or METHYL
-differential analysis results from Google Cloud Storage.
+differential analysis results from the MoTrPAC CDN.
 Only relevant if \code{assays} includes "ATAC" or "METHYL".
 \code{FALSE} by default.}
 

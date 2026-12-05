@@ -26,7 +26,7 @@ Defaults to covariates that were used for the manuscript.}
 to \code{\link[MotrpacRatTraining6moData]{OUTLIERS}$viallabel}}
 
 \item{scratchdir}{character, local directory in which to download data from
-Google Cloud Storage. Current working directory by default.}
+the MoTrPAC CDN. Current working directory by default.}
 
 \item{rdata_outfile}{NULL or path in which to save eBayes objects in an RData file}
 

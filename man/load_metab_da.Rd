@@ -21,7 +21,7 @@ and \link[MotrpacRatTraining6moData:TRAINING_DA]{MotrpacRatTraining6moData::TRAI
 \description{
 Load training or timewise metabolomics differential analysis results for a single tissue.
 For timewise results, load from \link[MotrpacRatTraining6moData:METAB_DA]{MotrpacRatTraining6moData::METAB_DA}. For training results,
-load from GCS.
+load from the MoTrPAC CDN.
 These are the redundant, non-meta-analyzed differential analysis that were used as input for the
 metabolomics meta-analysis and meta-regression but not otherwise directly used in the manuscript.
 The differential analysis results provided by \link[MotrpacRatTraining6moData:METAB_DA_METAREG]{MotrpacRatTraining6moData::METAB_DA_METAREG} are the

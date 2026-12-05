@@ -7,8 +7,8 @@
 load_uniprot_human_fasta(scratchdir = ".")
 }
 \arguments{
-\item{scratchdir}{character, directory in which the file from Google Cloud
-Storage should be downloaded}
+\item{scratchdir}{character, directory in which the file from the MoTrPAC CDN
+should be downloaded}
 }
 \value{
 \link[Biostrings:XStringSet]{Biostrings::XStringSet} object returned from reading in
