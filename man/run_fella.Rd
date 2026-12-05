@@ -11,7 +11,7 @@ run_fella(input, background, fella.data, method = "hypergeom", niter = 1e+05)
 
 \item{background}{character vector, background features (KEGG IDs)}
 
-\item{fella.data}{\code{FELLA} database returned by \code{\link[FELLA:data-funs]{FELLA::loadKEGGdata()}}}
+\item{fella.data}{\code{FELLA} database returned by \code{\link[FELLA:loadKEGGdata]{FELLA::loadKEGGdata()}}}
 
 \item{method}{character, \code{FELLA} enrichment method, one of "hypergeom", "diffusion"}
 

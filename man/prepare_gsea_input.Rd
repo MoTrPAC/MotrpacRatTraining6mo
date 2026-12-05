@@ -40,7 +40,7 @@ must map between "feature_ID" and \code{gene_id_type}.}
 
 \item{cast_vars}{character vector of column names in the differential analysis results
 that are used to convert the table from long to wide format, with t-scores as the value variable.
-See \code{\link[data.table:dcast.data.table]{data.table::dcast()}} for more details. Default: "sex", "comparison_group"}
+See \code{\link[data.table:dcast]{data.table::dcast()}} for more details. Default: "sex", "comparison_group"}
 
 \item{feature_to_gene_map}{data frame, map between "feature_ID" and \code{gene_id_type}.
 \link[MotrpacRatTraining6moData:FEATURE_TO_GENE_FILT]{MotrpacRatTraining6moData::FEATURE_TO_GENE_FILT} if not otherwise specified.}

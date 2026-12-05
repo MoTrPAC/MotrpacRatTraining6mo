@@ -11,8 +11,8 @@ load_uniprot_human_fasta(scratchdir = ".")
 Storage should be downloaded}
 }
 \value{
-\link[Biostrings:XStringSet-class]{Biostrings::XStringSet} object returned from reading in
-the FASTA file with \code{\link[Biostrings:XStringSet-io]{Biostrings::readAAStringSet()}}
+\link[Biostrings:XStringSet]{Biostrings::XStringSet} object returned from reading in
+the FASTA file with \code{\link[Biostrings:readAAStringSet]{Biostrings::readAAStringSet()}}
 }
 \description{
 Load UniProt human canonical protein FASTA file
