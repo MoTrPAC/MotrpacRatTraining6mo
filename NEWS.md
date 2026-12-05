@@ -1,3 +1,24 @@
+# MotrpacRatTraining6mo 1.7.0 (2026-12-05)
+
+* Files that are not included in `MotrpacRatTraining6moData` are now downloaded from a CDN, `https://dphqiv9oyjcoc.cloudfront.net/`,
+instead of Google Cloud Storage. This applies to the ATAC and METHYL data and feature annotations, the feature annotations
+of the other omes, the differential analysis tables and the GSEA files, and to all functions that download them,
+such as `get_rdata_from_url()`, `load_training_da()` and `ssGSEA2_wrapper()` (#57).
+* Fix `metab_meta_regression()`, which failed with `metafor` 5 with the error
+"length of 'dimnames' [1] not equal to array extent". It now finds the type of each model by argument name
+instead of position. Only the table of model types (`meta_regression_models`) was affected.
+* Vignette: reformatted, with a new `plot_feature_normalized_data()` example. The plots now use `ggplot2`.
+Download links point to the CDN.
+* Help pages: braces now display in `bayesian_graphical_clustering()` and `extract_tissue_sets()`, and the lists of
+models in `metab_meta_regression()` and `metabolite_meta_regression()` display correctly. Links to `ATAC_DA`, `METHYL_DA`,
+`ATAC_FEATURE_ANNOT` and `METHYL_FEATURE_ANNOT` point to `MotrpacRatTraining6moData`. The examples for
+`metab_meta_analysis()`, `metab_meta_regression()` and `forest_plot()` run only when `metafor` is installed.
+* The suggested package `repfdr` was archived on CRAN; it is now installed from its GitHub mirror, `cran/repfdr`.
+* `LICENSE` now uses the two-line format that R requires. The full MIT license text is in `LICENSE.md`.
+* Documentation is generated with roxygen2 8.1.2. `R CMD check` passes with no notes.
+* Development: the `document` workflow uses `GITHUB_TOKEN` instead of an expired personal token,
+and all workflows use `actions/checkout@v7`.
+
 # MotrpacRatTraining6mo 1.6.6 (2024-09-29)
 
 * Fix bug due to backwards incompatibility between `ggraph` 2.1.0 and 2.2.0. Require `ggraph >= 2.2.0`.
