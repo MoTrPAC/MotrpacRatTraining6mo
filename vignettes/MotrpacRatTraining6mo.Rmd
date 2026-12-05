@@ -139,6 +139,25 @@ if(length(need_to_install)>0){
 }
 ```
 
+The plots drawn directly in this tutorial use
+[ggplot2](https://ggplot2.tidyverse.org/) with a shared theme:
+
+```{r plot theme}
+library(ggplot2)
+
+theme_tutorial = function(base_size = 12){
+  theme_minimal(base_size = base_size) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "grey92", linewidth = 0.3),
+          plot.title = element_text(face = "bold"),
+          plot.title.position = "plot",
+          plot.subtitle = element_text(colour = "grey35"),
+          axis.title = element_text(colour = "grey25"),
+          axis.text = element_text(colour = "grey35"),
+          strip.text = element_text(face = "bold", hjust = 0))
+}
+```
+
 ::: blue
 **Note:** Data objects from the
 [MotrpacRatTraining6moData](https://motrpac.github.io/MotrpacRatTraining6moData)
@@ -442,7 +461,7 @@ Here, we replicate the protein acetylation timewise differential
 analysis results provided in
 [MotrpacRatTraining6moData](https://motrpac.github.io/MotrpacRatTraining6moData/).
 
-```{r replicate prot}
+```{r replicate prot, fig.width=8, fig.height=4.6}
 timewiseList = list()
 for (tissue in c("HEART","LIVER")){
   timewiseList[[tissue]] = proteomics_timewise_da("ACETYL", tissue)
@@ -455,13 +474,28 @@ merged = merge(original, timewise,
                by=c("feature_ID","assay","assay_code","tissue","tissue_code","sex","comparison_group"),
                suffixes=c("_orginal","_reproduced"))
 
-# plot 
-plot(-log10(merged$p_value_orginal), 
-     -log10(merged$p_value_reproduced), 
-     type="p", cex=0.5,
-     xlab="Original timewise p-value (-log10)",
-     ylab="Reproduced timewise p-value (-log10)",
-     main="Timewise DA results for ACETYL data")
+# correlation between original and reproduced p-values in each tissue
+r = sapply(split(merged, merged$tissue), function(x){
+  cor(-log10(x$p_value_orginal), -log10(x$p_value_reproduced), use = "complete.obs")
+})
+r_labels = data.frame(tissue = names(r), label = sprintf("Pearson r = %.5f", r))
+
+# plot
+ggplot(merged, aes(x = -log10(p_value_orginal), y = -log10(p_value_reproduced))) +
+  geom_abline(slope = 1, intercept = 0, colour = "grey60", linewidth = 0.4) +
+  geom_point(aes(colour = tissue), size = 0.6, alpha = 0.3,
+             show.legend = FALSE, na.rm = TRUE) +
+  geom_text(data = r_labels, aes(x = -Inf, y = Inf, label = label),
+            hjust = -0.1, vjust = 1.5, size = 3.5, colour = "grey25",
+            inherit.aes = FALSE) +
+  scale_colour_manual(values = TISSUE_COLORS) +
+  facet_wrap(~tissue) +
+  coord_equal() +
+  labs(title = "Timewise differential analysis of ACETYL data",
+       subtitle = "Each point is one feature, sex and time point. The grey line marks identical p-values.",
+       x = "Original p-value (-log10)",
+       y = "Reproduced p-value (-log10)") +
+  theme_tutorial()
 ```
 
 We can plot the differential analysis results for a single feature using
@@ -582,12 +616,13 @@ res = bayesian_graphical_clustering(zscores)
 `repfdr_wrapper()`. `repfdr_wrapper()` can be used to analyze any set of
 z-scores. Here we show an example with simulated data.
 
-```{r repfdr_wrapper, warning=FALSE, message=FALSE}
+```{r repfdr_wrapper, warning=FALSE, message=FALSE, fig.width=8, fig.height=3.8}
 # load required library for this function
 library(repfdr)
 
 # Simulate data with a single null cluster
-# Toy experiment with 8 groups 
+# Toy experiment with 8 groups
+set.seed(1)
 zcolnames = paste("Exp", 1:8)
 zscores = matrix(rnorm(80000),ncol=8,dimnames = list(1:10000,zcolnames))
 # Add a cluster with a strong signal,
@@ -598,12 +633,26 @@ repfdr_results = repfdr_wrapper(zscores, df=10)
 
 # Now we expect the first 500 features to belong to cluster 11110000 (up-regulated in the first 4 groups)
 # and the remaining 9500 to belong to cluster 00000000 (null in all groups)
-hist(repfdr_results$repfdr_cluster_posteriors[,"00000000"], 
-     breaks=20, 
-     main="Posterior probability of null cluster for all features")
-hist(repfdr_results$repfdr_cluster_posteriors[1:500,"11110000"], 
-     breaks=20, 
-     main="Posterior probability of 11110000 cluster for first 500 features")
+posteriors = repfdr_results$repfdr_cluster_posteriors
+plot_data = rbind(
+  data.frame(panel = "Null cluster (00000000), all 10,000 features",
+             posterior = posteriors[, "00000000"]),
+  data.frame(panel = "Cluster 11110000, first 500 features",
+             posterior = posteriors[1:500, "11110000"])
+)
+plot_data$panel = factor(plot_data$panel, levels = unique(plot_data$panel))
+
+ggplot(plot_data, aes(x = posterior)) +
+  geom_histogram(binwidth = 0.05, boundary = 0, fill = "#257de0",
+                 colour = "white", linewidth = 0.4) +
+  facet_wrap(~panel, scales = "free_y") +
+  scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+  labs(title = "Posterior probabilities from repfdr_wrapper()",
+       x = "Posterior probability",
+       y = "Number of features") +
+  theme_tutorial() +
+  theme(panel.grid.major.x = element_blank())
 ```
 
 ### Explore graphical clustering results
@@ -645,10 +694,23 @@ head(gastroc_sets$`1w_F1_M1->2w_F1_M1->4w_F1_M1->8w_F1_M1`)
 
 `get_all_trajectories()` returns all non-empty *paths* in the results.
 
-```{r get all trajectories}
+```{r get all trajectories, fig.width=7, fig.height=4}
 paths = get_all_trajectories()
 head(names(paths))
-hist(unlist(lapply(paths, length)), breaks=100)
+
+# distribution of path sizes
+path_sizes = data.frame(n_features = lengths(paths))
+ggplot(path_sizes, aes(x = n_features)) +
+  geom_histogram(bins = 30, fill = "#257de0", colour = "white", linewidth = 0.4) +
+  scale_x_log10() +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+  labs(title = "Size of graphical paths",
+       subtitle = sprintf("%d non-empty paths, pooling features from all tissues and omes",
+                          nrow(path_sizes)),
+       x = "Features per path (log scale)",
+       y = "Number of paths") +
+  theme_tutorial() +
+  theme(panel.grid.major.x = element_blank())
 ```
 
 `extract_main_clusters()` returns the subset of graphical clusters for
