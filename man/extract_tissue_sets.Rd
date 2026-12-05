@@ -46,7 +46,7 @@ which means that the top largest node sets, edge sets, and full trajectories wil
 
 Naming format:
 Analyte names are in the ome;tissue;feature_id format.
-Node set names: {week}_F{differential regulation status}_M{differential regulation status}.
+Node set names: \{week\}_F\{differential regulation status\}_M\{differential regulation status\}.
 Example 1: 1w_F1_M0 means up-regulation in females week 1 and null (zero effect) in males in week 1.
 Example 2: 1w_F1_M-1 means up-regulation in females week 1 and down-regulation in males in week 1.
 The edge set object is a named list of string vectors. The name of an edge is node_id---node_id.

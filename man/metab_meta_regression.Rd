@@ -41,7 +41,7 @@ which are the version of results used in the manuscript analyses.
 }
 \details{
 We try multiple models per repeated analyte:
-\itemize{
+\describe{
 \item{Model 1:}{Two random effects factors if \code{platform} and \code{is_targeted} are not redundant. Default optimization.}
 \item{Model 2:}{Two random effects factors if \code{platform} and \code{is_targeted} are not redundant with alternative optimization.}
 \item{Model 3:}{\code{platform} and \code{is_targeted} are redundant. Use a single RE factor with default optimization.
@@ -63,9 +63,11 @@ For category 2 we take the targeted data only.
 Finally, for category 4 we take the meta-regression results.
 }
 \examples{
+\dontshow{if (requireNamespace("metafor", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 # Perform meta-regression for gastrocnemius
 res = metab_meta_regression("SKM-GN")
 names(res)
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=load_metab_da]{load_metab_da()}}, \code{\link[=metabolite_meta_regression]{metabolite_meta_regression()}}, \link[MotrpacRatTraining6moData:METAB_DA_METAREG]{MotrpacRatTraining6moData::METAB_DA_METAREG}

@@ -18,6 +18,7 @@ results as input generates a single forest plot while using \code{\link[=metab_m
 generates one forest plot per sex and training time point.
 }
 \examples{
+\dontshow{if (requireNamespace("metafor", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 # Get meta-analysis results in gastrocnemius
 res = metab_meta_analysis("SKM-GN")
 # Pick a feature
@@ -32,6 +33,7 @@ forest_plot(res, metabolite_refmet="CAR(18:2)")
 
 res = metab_meta_regression("BAT")
 forest_plot(res, metabolite_refmet="Aspartic acid")
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=metab_meta_analysis]{metab_meta_analysis()}}, \code{\link[=metab_meta_regression]{metab_meta_regression()}}

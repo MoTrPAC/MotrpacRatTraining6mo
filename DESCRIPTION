@@ -92,7 +92,8 @@ Remotes:
     YuLab-SMU/ggtree,
     nicolerg/ssGSEA2,
     cytoscape/RCy3,
-    plotrix/plotrix
+    plotrix/plotrix,
+    cran/repfdr
 Config/testthat/edition: 3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

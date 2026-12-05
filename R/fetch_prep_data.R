@@ -535,7 +535,7 @@ load_sample_data = function(tissue,
 #' Load epigenetic differential analysis results 
 #' 
 #' Load ATAC or METHYL timewise differential analysis results for a tissue from 
-#' the MoTrPAC CDN. See [MotrpacRatTraining6mo::ATAC_DA] and [MotrpacRatTraining6mo::METHYL_DA]
+#' the MoTrPAC CDN. See [MotrpacRatTraining6moData::ATAC_DA] and [MotrpacRatTraining6moData::METHYL_DA]
 #' for more details. 
 #'
 #' @param tissue character, tissue abbreviation, one of "BAT", "HEART", "HIPPOC", "KIDNEY", "LIVER", "LUNG", "SKM-GN", "WAT-SC" 
@@ -543,7 +543,7 @@ load_sample_data = function(tissue,
 #' @param scratchdir character, local directory in which to download data from 
 #'   the MoTrPAC CDN. Current working directory by default.
 #'
-#' @return data frame. See [MotrpacRatTraining6mo::ATAC_DA] and [MotrpacRatTraining6mo::METHYL_DA] for details. 
+#' @return data frame. See [MotrpacRatTraining6moData::ATAC_DA] and [MotrpacRatTraining6moData::METHYL_DA] for details. 
 #' @export
 #'
 #' @examples
@@ -589,7 +589,7 @@ load_methyl_raw_data = function(tissue, scratchdir = "."){
 #' Load METHYL feature annotation 
 #' 
 #' Load METHYL feature annotation from the MoTrPAC CDN. 
-#' See [MotrpacRatTraining6mo::METHYL_FEATURE_ANNOT] for more details. 
+#' See [MotrpacRatTraining6moData::METHYL_FEATURE_ANNOT] for more details. 
 #'
 #' @param scratchdir character, local directory in which to download data from 
 #'   the MoTrPAC CDN. Current working directory by default.
@@ -615,7 +615,7 @@ load_methyl_feature_annotation = function(scratchdir = "."){
 #' Load ATAC feature annotation 
 #' 
 #' Load ATAC feature annotation from the MoTrPAC CDN. 
-#' See [MotrpacRatTraining6mo::ATAC_FEATURE_ANNOT] for more details. 
+#' See [MotrpacRatTraining6moData::ATAC_FEATURE_ANNOT] for more details. 
 #'
 #' @param scratchdir character, local directory in which to download data from 
 #'   the MoTrPAC CDN. Current working directory by default.

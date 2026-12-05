@@ -18,7 +18,7 @@ data frame. See \link[MotrpacRatTraining6moData:METHYL_FEATURE_ANNOT]{MotrpacRat
 }
 \description{
 Load METHYL feature annotation from the MoTrPAC CDN.
-See \link{METHYL_FEATURE_ANNOT} for more details.
+See \link[MotrpacRatTraining6moData:METHYL_FEATURE_ANNOT]{MotrpacRatTraining6moData::METHYL_FEATURE_ANNOT} for more details.
 }
 \examples{
 \dontrun{

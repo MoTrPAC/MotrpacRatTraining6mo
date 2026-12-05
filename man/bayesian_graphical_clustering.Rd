@@ -51,7 +51,7 @@ whereas \code{min_prior_for_config} removes clusters with extremely low prior (i
 Formally, let zscores be the timewise nxm matrix of z-scores over n analytes and m conditions, where m is even
 and has the same time points for males and females.
 Each z-score corresponds to the effect of training compared to untrained baseline.
-We assume that z-scores have a latent configuration in {-1,0,1}, with -1 denotes down-regulation,
+We assume that z-scores have a latent configuration in \{-1,0,1\}, with -1 denotes down-regulation,
 0 denotes null (no change), and 1 denotes up-regulation.
 Let h denote the latent configuration of an analyte over all m conditions.
 We use the expectation-maximization (EM) process of the repfdr algorithm (Heller and Yekutieli, 2014)

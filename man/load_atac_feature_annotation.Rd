@@ -18,7 +18,7 @@ data frame. See \link[MotrpacRatTraining6moData:ATAC_FEATURE_ANNOT]{MotrpacRatTr
 }
 \description{
 Load ATAC feature annotation from the MoTrPAC CDN.
-See \link{ATAC_FEATURE_ANNOT} for more details.
+See \link[MotrpacRatTraining6moData:ATAC_FEATURE_ANNOT]{MotrpacRatTraining6moData::ATAC_FEATURE_ANNOT} for more details.
 }
 \examples{
 \dontrun{

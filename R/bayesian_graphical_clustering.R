@@ -27,7 +27,7 @@
 #' Formally, let zscores be the timewise nxm matrix of z-scores over n analytes and m conditions, where m is even 
 #' and has the same time points for males and females. 
 #' Each z-score corresponds to the effect of training compared to untrained baseline. 
-#' We assume that z-scores have a latent configuration in {-1,0,1}, with -1 denotes down-regulation, 
+#' We assume that z-scores have a latent configuration in \{-1,0,1\}, with -1 denotes down-regulation, 
 #' 0 denotes null (no change), and 1 denotes up-regulation. 
 #' Let h denote the latent configuration of an analyte over all m conditions. 
 #' We use the expectation-maximization (EM) process of the repfdr algorithm (Heller and Yekutieli, 2014) 
@@ -1086,7 +1086,7 @@ get_tree_plot_for_tissue <- function(
 #' 
 #' Naming format:
 #' Analyte names are in the ome;tissue;feature_id format.
-#' Node set names: {week}_F{differential regulation status}_M{differential regulation status}.
+#' Node set names: \{week\}_F\{differential regulation status\}_M\{differential regulation status\}.
 #' Example 1: 1w_F1_M0 means up-regulation in females week 1 and null (zero effect) in males in week 1.
 #' Example 2: 1w_F1_M-1 means up-regulation in females week 1 and down-regulation in males in week 1.
 #' The edge set object is a named list of string vectors. The name of an edge is node_id---node_id.

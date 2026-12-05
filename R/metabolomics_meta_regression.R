@@ -28,7 +28,7 @@
 #' @details
 #' 
 #' We try multiple models per repeated analyte:  
-#' \itemize{
+#' \describe{
 #'   \item{Model 1:}{Two random effects factors if \code{platform} and \code{is_targeted} are not redundant. Default optimization.}
 #'   \item{Model 2:}{Two random effects factors if \code{platform} and \code{is_targeted} are not redundant with alternative optimization.}
 #'   \item{Model 3:}{\code{platform} and \code{is_targeted} are redundant. Use a single RE factor with default optimization. 
@@ -48,7 +48,7 @@
 #' For category 2 we take the targeted data only. 
 #' Finally, for category 4 we take the meta-regression results.
 #'
-#' @examples
+#' @examplesIf requireNamespace("metafor", quietly = TRUE)
 #' # Perform meta-regression for gastrocnemius
 #' res = metab_meta_regression("SKM-GN")
 #' names(res)
@@ -366,7 +366,7 @@ merge_two_dea_dfs = function(x1,x2){
 #' @details 
 #' 
 #' We try multiple models per analyte:  
-#' \itemize{
+#' \describe{
 #'   \item{Model 1:}{Two random effects factors if \code{platform} and \code{is_targeted} are not redundant. Default optimization.}
 #'   \item{Model 2:}{Two random effects factors if \code{platform} and \code{is_targeted} are not redundant with alternative optimization.}
 #'   \item{Model 3:}{\code{platform} and \code{is_targeted} are redundant. Use a single RE factor with default optimization. 
@@ -564,7 +564,7 @@ metabolite_meta_regression = function(metabolite_refmet, timewise, training = NU
 #' 
 #' @seealso [metab_meta_analysis()], [metab_meta_regression()]
 #'
-#' @examples
+#' @examplesIf requireNamespace("metafor", quietly = TRUE)
 #' # Get meta-analysis results in gastrocnemius
 #' res = metab_meta_analysis("SKM-GN")
 #' # Pick a feature
