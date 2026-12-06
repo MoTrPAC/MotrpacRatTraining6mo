@@ -10,7 +10,7 @@ load_methyl_raw_data(tissue, scratchdir = ".")
 \item{tissue}{character, tissue abbreviation, one of "BAT", "HEART", "HIPPOC", "KIDNEY", "LIVER", "LUNG", "SKM-GN", "WAT-SC"}
 
 \item{scratchdir}{character, local directory in which to download data from
-Google Cloud Storage. Current working directory by default.}
+the MoTrPAC CDN. Current working directory by default.}
 }
 \value{
 named list of three items:
@@ -21,7 +21,7 @@ named list of three items:
 }
 }
 \description{
-Load METHYL raw data for a tissue from Google Cloud Storage.
+Load METHYL raw data for a tissue from the MoTrPAC CDN.
 See \link[MotrpacRatTraining6moData:METHYL_RAW_DATA]{MotrpacRatTraining6moData::METHYL_RAW_DATA} for more details.
 }
 \examples{

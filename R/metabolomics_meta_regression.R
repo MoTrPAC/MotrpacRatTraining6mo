@@ -28,7 +28,7 @@
 #' @details
 #' 
 #' We try multiple models per repeated analyte:  
-#' \itemize{
+#' \describe{
 #'   \item{Model 1:}{Two random effects factors if \code{platform} and \code{is_targeted} are not redundant. Default optimization.}
 #'   \item{Model 2:}{Two random effects factors if \code{platform} and \code{is_targeted} are not redundant with alternative optimization.}
 #'   \item{Model 3:}{\code{platform} and \code{is_targeted} are redundant. Use a single RE factor with default optimization. 
@@ -48,7 +48,7 @@
 #' For category 2 we take the targeted data only. 
 #' Finally, for category 4 we take the meta-regression results.
 #'
-#' @examples
+#' @examplesIf requireNamespace("metafor", quietly = TRUE)
 #' # Perform meta-regression for gastrocnemius
 #' res = metab_meta_regression("SKM-GN")
 #' names(res)
@@ -154,12 +154,15 @@ metab_meta_regression = function(tissue, timewise_input = NULL, training_input =
   # For example, a metabolite that is measured by two untargeted platforms will only have a single random effects component based on the platform used. 
   # Moreover, in some rare cases the random effects optimization process fails and we resort to running the fixed effects analysis.
   
-  # Check which RE models were used directly from the call:
-  metareg_calls = unlist(sapply(meta_res,function(y)as.character(y$call)[5]))
+  # Check which RE models were used directly from the call. Look up the 'random'
+  # argument by name; fixed-effects (FE) models have no 'random' argument.
+  metareg_calls = sapply(meta_res, function(y){
+    if(is.null(y$call$random)) return("FE")
+    paste(deparse(y$call$random, width.cutoff = 500L), collapse = "")
+  })
   # check number of platforms per meta-analysis
   metareg_nplatform = unlist(sapply(meta_res,function(y)y$nplatform))
   metareg_run_table = table(metareg_calls,metareg_nplatform)
-  rownames(metareg_run_table)[3] = "FE"
   
   message(sprintf("Number of models that were fit for %s:", tissue))
   print(metareg_run_table)
@@ -366,7 +369,7 @@ merge_two_dea_dfs = function(x1,x2){
 #' @details 
 #' 
 #' We try multiple models per analyte:  
-#' \itemize{
+#' \describe{
 #'   \item{Model 1:}{Two random effects factors if \code{platform} and \code{is_targeted} are not redundant. Default optimization.}
 #'   \item{Model 2:}{Two random effects factors if \code{platform} and \code{is_targeted} are not redundant with alternative optimization.}
 #'   \item{Model 3:}{\code{platform} and \code{is_targeted} are redundant. Use a single RE factor with default optimization. 
@@ -564,7 +567,7 @@ metabolite_meta_regression = function(metabolite_refmet, timewise, training = NU
 #' 
 #' @seealso [metab_meta_analysis()], [metab_meta_regression()]
 #'
-#' @examples
+#' @examplesIf requireNamespace("metafor", quietly = TRUE)
 #' # Get meta-analysis results in gastrocnemius
 #' res = metab_meta_analysis("SKM-GN")
 #' # Pick a feature

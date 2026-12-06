@@ -27,7 +27,7 @@ load_sample_data(
 \item{exclude_outliers}{bool, whether to remove sample outliers specified by \link[MotrpacRatTraining6moData:OUTLIERS]{MotrpacRatTraining6moData::OUTLIERS}}
 
 \item{scratchdir}{character, local directory in which to download data from
-Google Cloud Storage. Current working directory by default. Only applies if \code{assay} is ATAC or METHYL.}
+the MoTrPAC CDN. Current working directory by default. Only applies if \code{assay} is ATAC or METHYL.}
 
 \item{nrows}{integer, number of rows to return. Defaults to Inf. Useful to return a subset of a large data frame for tests.}
 
@@ -39,7 +39,7 @@ a data.frame where features are in rows and numeric columns correspond to sample
 \description{
 Load raw counts or normalized sample-level data. Optionally filter by training-regulated features.
 For epigenetic data (ATAC and METHYL), if \code{training_regulated_only = FALSE}, sample-level data
-is downloaded from Google Cloud Storage.
+is downloaded from the MoTrPAC CDN.
 }
 \examples{
 # Load RNA-seq raw counts for liver

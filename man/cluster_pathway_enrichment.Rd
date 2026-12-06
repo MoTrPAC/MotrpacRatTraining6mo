@@ -57,7 +57,7 @@ of gene identifier matches \code{gene_identifier_type}.
 database used for \code{FELLA} pathway enrichment with metabolites.
 Creates database if it doesn't exist yet.}
 
-\item{fella_method}{character, enrichment method for \code{\link[FELLA:enrich-funs]{FELLA::enrich()}},
+\item{fella_method}{character, enrichment method for \code{\link[FELLA:enrich]{FELLA::enrich()}},
 one of "hypergeom" or "diffusion", passed to \code{\link[=run_fella]{run_fella()}}}
 
 \item{min_input_set_size}{integer, input must have this minimum number of
@@ -115,7 +115,7 @@ Pathway enrichment is performed using \code{\link[gprofiler2:gost]{gprofiler2::g
 each unique combination of tissue, assay/ome, and cluster.
 }
 \details{
-\code{\link[FELLA:enrich-funs]{FELLA::enrich()}} is used for pathway enrichment of metabolites; \code{\link[gprofiler2:gost]{gprofiler2::gost()}} is used for
+\code{\link[FELLA:enrich]{FELLA::enrich()}} is used for pathway enrichment of metabolites; \code{\link[gprofiler2:gost]{gprofiler2::gost()}} is used for
 all other omes assuming features have been mapped to genes.
 
 Pathway enrichments driven by a single gene are excluded.

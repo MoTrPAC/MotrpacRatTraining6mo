@@ -27,7 +27,7 @@
 #' Formally, let zscores be the timewise nxm matrix of z-scores over n analytes and m conditions, where m is even 
 #' and has the same time points for males and females. 
 #' Each z-score corresponds to the effect of training compared to untrained baseline. 
-#' We assume that z-scores have a latent configuration in {-1,0,1}, with -1 denotes down-regulation, 
+#' We assume that z-scores have a latent configuration in \{-1,0,1\}, with -1 denotes down-regulation, 
 #' 0 denotes null (no change), and 1 denotes up-regulation. 
 #' Let h denote the latent configuration of an analyte over all m conditions. 
 #' We use the expectation-maximization (EM) process of the repfdr algorithm (Heller and Yekutieli, 2014) 
@@ -1086,7 +1086,7 @@ get_tree_plot_for_tissue <- function(
 #' 
 #' Naming format:
 #' Analyte names are in the ome;tissue;feature_id format.
-#' Node set names: {week}_F{differential regulation status}_M{differential regulation status}.
+#' Node set names: \{week\}_F\{differential regulation status\}_M\{differential regulation status\}.
 #' Example 1: 1w_F1_M0 means up-regulation in females week 1 and null (zero effect) in males in week 1.
 #' Example 2: 1w_F1_M-1 means up-regulation in females week 1 and down-regulation in males in week 1.
 #' The edge set object is a named list of string vectors. The name of an edge is node_id---node_id.
@@ -1472,6 +1472,14 @@ annotate_cluster_res = function(cluster_res){
 #' 
 #' Plot number of features in each cluster and fractions of features that belong to each ome and tissue. 
 #' 
+#' Each row is a cluster, with the largest cluster at the top. If the cluster names are 
+#' graph nodes, edges or paths (for example, "8w_F1_M1", "1w_F1_M1---2w_F1_M1" or 
+#' "1w_F1_M1->2w_F1_M1->4w_F1_M1->8w_F1_M1"), the first panel shows the graph state of 
+#' each sex at each time point in the cluster name: a red triangle pointing up for 
+#' up-regulated, a blue triangle pointing down for down-regulated and a grey dot 
+#' for no change. The next panels show the number of features and, when the clusters 
+#' contain more than one ome or tissue, the percentage of features from each ome and tissue.
+#' 
 #' @param cluster_res Either a data frame or a list of lists. 
 #'   If a data frame, it needs at least two columns: "feature" and "cluster". 
 #'   The "feature" column should be in the format 
@@ -1497,83 +1505,7 @@ annotate_cluster_res = function(cluster_res){
 plot_features_per_cluster = function(cluster_res){
   
   cluster_res = check_cluster_res_format(cluster_res)
-  
-  # type = total, tissue, ome
-  c1 = as.data.frame(table(cluster_res$cluster), stringsAsFactors=F)
-  colnames(c1) = c('cluster','N')
-  c1$colour = 'none'
-  c1$type = 'total'
-  
-  # tissue
-  c2 = as.data.frame(table(cluster_res$tissue, cluster_res$cluster), stringsAsFactors=F)
-  colnames(c2) = c('colour','cluster','N')
-  c2 = merge(c2, c1[,c('cluster','N')], by='cluster')
-  c2$N = c2$N.x/c2$N.y*100
-  c2$type = 'tissue'
-  
-  # ome
-  c3 = as.data.frame(table(cluster_res$ome, cluster_res$cluster), stringsAsFactors=F)
-  colnames(c3) = c('colour','cluster','N')
-  c3$type = 'ome'
-  c3 = merge(c3, c1[,c('cluster','N')], by='cluster')
-  c3$N = c3$N.x/c3$N.y*100
-  c = rbindlist(list(c1,c2,c3), use.names=T, fill=T)
-  c$type = factor(c$type, levels=c('total','ome','tissue'))
-  
-  tissues = unique(cluster_res$tissue)
-  tissues = tissues[order(tissues)]
-  omes = unique(cluster_res$ome)
-  omes = omes[order(omes)]
-  
-  # always use the same assay colors
-  assay_cols = MotrpacRatTraining6moData::ASSAY_COLORS
-  assay_cols = assay_cols[omes]
-  
-  c$colour = factor(c$colour, levels=c(rev(omes), rev(tissues), 'none'))
-  c$cluster = factor(as.character(c$cluster))
-  
-  # order by N
-  c = c[order(c$N, decreasing=T),]
-  order = unique(c$cluster[c$type=='total'])
-  
-  # remove "tissue" or "ome" facet if there is only one present  
-  fill_vals = c(MotrpacRatTraining6moData::TISSUE_COLORS,
-                MotrpacRatTraining6moData::ASSAY_COLORS,
-                none='black')
-  breaks = c(omes, 'none', tissues)
-  labels = c(omes, '----------', tissues)
-  if(length(unique(cluster_res$tissue))==1){
-    c = c[type!="tissue"]
-    fill_vals = c(assay_cols,none='black')
-    breaks = c(omes)
-    labels = c(omes)
-  }
-  if(length(unique(cluster_res$ome))==1){
-    c = c[type!="ome"]
-    fill_vals = c(MotrpacRatTraining6moData::TISSUE_COLORS,none='black')
-    breaks = c(tissues)
-    labels = c(tissues)
-  }
-  
-  c[type=="total", type := "Total N features"]
-  c[type=="tissue", type := "% of feat. by tissue"]
-  c[type=="ome", type := "% of feat. by ome"]
-  g = ggplot2::ggplot(c, aes(x=cluster, y=N, fill=colour)) +
-    ggplot2::geom_bar(stat='identity') +
-    ggplot2::theme_classic() +
-    ggplot2::facet_wrap(~type, ncol=3, scales='free_x') +
-    ggplot2::scale_fill_manual(values = fill_vals,
-                               breaks = breaks,
-                               labels = labels) +
-    ggplot2::coord_flip() +
-    ggplot2::labs(x='Cluster') +
-    ggplot2::theme(legend.title = ggplot2::element_blank(),
-                   axis.title.x = ggplot2::element_blank()) +
-    ggplot2::scale_x_discrete(limits=rev(order))
-  
-  # # make nicer data
-  # data = data.table::data.table(table(cluster_res$cluster, cluster_res$ome, cluster_res$tissue), stringsAsFactors = F)
-  # colnames(data) = c('cluster','ome','tissue','N')
+  g = draw_cluster_composition(cluster_res)
   
   return(g)
 }

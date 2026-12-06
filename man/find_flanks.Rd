@@ -9,9 +9,9 @@ find_flanks(x, fasta, type = "uniprot")
 \arguments{
 \item{x}{character, human accession for PTM, e.g., "Q96QG7_S548s"}
 
-\item{fasta}{\link[Biostrings:XStringSet-class]{Biostrings::XStringSet} object returned from reading in
-a human protein FASTA file with \code{\link[Biostrings:XStringSet-io]{Biostrings::readAAStringSet()}}. Names of the
-\link[Biostrings:XStringSet-class]{Biostrings::XStringSet} object should be set to the human protein accession,
+\item{fasta}{\link[Biostrings:XStringSet]{Biostrings::XStringSet} object returned from reading in
+a human protein FASTA file with \code{\link[Biostrings:readAAStringSet]{Biostrings::readAAStringSet()}}. Names of the
+\link[Biostrings:XStringSet]{Biostrings::XStringSet} object should be set to the human protein accession,
 e.g., "Q96QG7". Can be the result of \code{\link[=load_uniprot_human_fasta]{load_uniprot_human_fasta()}}, which
 returns the version of the Uniprot human protein FASTA used in the manuscript.}
 

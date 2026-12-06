@@ -45,9 +45,9 @@ which row of \code{iterations} to use}
 \item{min_input_set_size}{integer, input must have this minimum number of
 unique mappable gene IDs to attempt enrichment with \code{\link[gprofiler2:gost]{gprofiler2::gost()}}}
 
-\item{fella.data}{FELLA database returned by \code{\link[FELLA:data-funs]{FELLA::loadKEGGdata()}} passed to \code{\link[=run_fella]{run_fella()}}}
+\item{fella.data}{FELLA database returned by \code{\link[FELLA:loadKEGGdata]{FELLA::loadKEGGdata()}} passed to \code{\link[=run_fella]{run_fella()}}}
 
-\item{fella_method}{character, enrichment method for \code{\link[FELLA:enrich-funs]{FELLA::enrich()}},
+\item{fella_method}{character, enrichment method for \code{\link[FELLA:enrich]{FELLA::enrich()}},
 one of "hypergeom" or "diffusion", passed to \code{\link[=run_fella]{run_fella()}}}
 
 \item{logfile}{optional character, path to log of failed iterations}

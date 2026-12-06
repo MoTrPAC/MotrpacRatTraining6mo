@@ -454,11 +454,11 @@ ssGSEA2_wrapper = function(input_gct_path,
   
   if(is.null(gene_set_db_path)){
     if(method == "gsea"){
-      gene_set_db_url = "https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/gsea/c2.cp.v7.0.symbols.RAT.gmt"
+      gene_set_db_url = "https://dphqiv9oyjcoc.cloudfront.net/gsea/c2.cp.v7.0.symbols.RAT.gmt"
     }else if(method == "gsea_mitocarta"){
-      gene_set_db_url = "https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/gsea/Rat.Refseq.MitoPathways3.0.gmt"
+      gene_set_db_url = "https://dphqiv9oyjcoc.cloudfront.net/gsea/Rat.Refseq.MitoPathways3.0.gmt"
     }else if(method == "ptmsea"){
-      gene_set_db_url = "https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/gsea/ptm.sig.db.all.flanking.human.v1.9.0.gmt"
+      gene_set_db_url = "https://dphqiv9oyjcoc.cloudfront.net/gsea/ptm.sig.db.all.flanking.human.v1.9.0.gmt"
     }else{
       stop("'method' must be one of 'gsea', 'ptmsea', 'gsea_mitocarta'.")
     }
@@ -516,8 +516,8 @@ ssGSEA2_wrapper = function(input_gct_path,
 
 #' Load UniProt human canonical protein FASTA file 
 #'
-#' @param scratchdir character, directory in which the file from Google Cloud
-#'   Storage should be downloaded
+#' @param scratchdir character, directory in which the file from the MoTrPAC CDN
+#'   should be downloaded
 #'
 #' @return [Biostrings::XStringSet] object returned from reading in 
 #'   the FASTA file with [Biostrings::readAAStringSet()]
@@ -544,7 +544,7 @@ load_uniprot_human_fasta = function(scratchdir="."){
                  paste(missing, collapse=", ")))
   }
   
-  url = "https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/gsea/uniprot-reviewed-homo_sapiens_20210203.fasta"
+  url = "https://dphqiv9oyjcoc.cloudfront.net/gsea/uniprot-reviewed-homo_sapiens_20210203.fasta"
   local = sprintf("%s/%s", scratchdir, basename(url))
   download.file(url, destfile = local)
   human.fasta = Biostrings::readAAStringSet(local)

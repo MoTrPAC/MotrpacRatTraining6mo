@@ -2,12 +2,12 @@
 % Please edit documentation in R/fetch_prep_data.R
 \name{get_file_from_url}
 \alias{get_file_from_url}
-\title{Load file from GCS}
+\title{Load a file from a URL}
 \usage{
 get_file_from_url(url, scratchdir = ".", return_data_table = FALSE)
 }
 \arguments{
-\item{url}{character, Google Cloud Storage URL, e.g., "https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/training-da/PHOSPHO/pass1b-06_t70-white-adipose_prot-ph_training-dea-fdr.txt"}
+\item{url}{character, file URL, e.g., "https://dphqiv9oyjcoc.cloudfront.net/training-da/PHOSPHO/pass1b-06_t70-white-adipose_prot-ph_training-dea-fdr.txt"}
 
 \item{scratchdir}{character, local directory in which to download data from
 the web. Current working directory by default. Downloaded files are deleted before returning the result.}
@@ -22,6 +22,6 @@ Function to download a text file from the web.
 }
 \examples{
 # Get phosphoproteomics training differential analysis results for white adipose 
-res = get_file_from_url(paste0(c("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/",
+res = get_file_from_url(paste0(c("https://dphqiv9oyjcoc.cloudfront.net/",
   "training-da/PHOSPHO/pass1b-06_t70-white-adipose_prot-ph_training-dea-fdr.txt"),collapse=""))
 }

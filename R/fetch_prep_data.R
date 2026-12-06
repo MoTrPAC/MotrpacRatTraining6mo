@@ -222,7 +222,7 @@ fix_covariates = function(covar, meta, center_scale = FALSE){
 #'
 #' @param tissue character, tissue abbreviation, one of "BAT", "HEART", "HIPPOC", "KIDNEY", "LIVER", "LUNG", "SKM-GN", "WAT-SC" 
 #' @param scratchdir character, local directory in which to download data from 
-#'   Google Cloud Storage. Current working directory by default. 
+#'   the MoTrPAC CDN. Current working directory by default. 
 #' @param sex `r sex()`
 #' @param covariates character vector of covariates that correspond to column names of [MotrpacRatTraining6moData::ATAC_META].
 #'   Defaults to covariates that were used for the manuscript. 
@@ -362,7 +362,7 @@ atac_prep_data = function(tissue,
 #' 
 #' Load raw counts or normalized sample-level data. Optionally filter by training-regulated features. 
 #' For epigenetic data (ATAC and METHYL), if \code{training_regulated_only = FALSE}, sample-level data
-#' is downloaded from Google Cloud Storage. 
+#' is downloaded from the MoTrPAC CDN. 
 #'
 #' @param tissue `r tissue()`
 #' @param assay `r assay()`
@@ -370,7 +370,7 @@ atac_prep_data = function(tissue,
 #' @param training_regulated_only bool, whether to filter features down to those training-regulated at 5% FDR
 #' @param exclude_outliers bool, whether to remove sample outliers specified by [MotrpacRatTraining6moData::OUTLIERS]
 #' @param scratchdir character, local directory in which to download data from 
-#'   Google Cloud Storage. Current working directory by default. Only applies if \code{assay} is ATAC or METHYL. 
+#'   the MoTrPAC CDN. Current working directory by default. Only applies if \code{assay} is ATAC or METHYL. 
 #' @param nrows integer, number of rows to return. Defaults to Inf. Useful to return a subset of a large data frame for tests. 
 #' @param warnings bool, whether to print warnings to the console. \code{TRUE} by default. 
 #'
@@ -443,7 +443,7 @@ load_sample_data = function(tissue,
           data = .get(obj_name)
         }
       }else{
-        # download from GCS
+        # download from the MoTrPAC CDN
         obj_name = sprintf("%s_%s_NORM_DATA", assay, gsub("-","",tissue))
         if(obj_name %in% available_data){
           message(obj_name)
@@ -477,7 +477,7 @@ load_sample_data = function(tissue,
     # raw data 
     if(assay %in% c("METHYL","ATAC","TRNSCRPT")){
       if(assay %in% c("METHYL","ATAC")){
-        # download from GCS
+        # download from the MoTrPAC CDN
         obj_name = sprintf("%s_%s_RAW_COUNTS", assay, gsub("-","",tissue))
         if(obj_name %in% available_data){
           message(obj_name)
@@ -535,15 +535,15 @@ load_sample_data = function(tissue,
 #' Load epigenetic differential analysis results 
 #' 
 #' Load ATAC or METHYL timewise differential analysis results for a tissue from 
-#' Google Cloud Storage. See [MotrpacRatTraining6mo::ATAC_DA] and [MotrpacRatTraining6mo::METHYL_DA]
+#' the MoTrPAC CDN. See [MotrpacRatTraining6moData::ATAC_DA] and [MotrpacRatTraining6moData::METHYL_DA]
 #' for more details. 
 #'
 #' @param tissue character, tissue abbreviation, one of "BAT", "HEART", "HIPPOC", "KIDNEY", "LIVER", "LUNG", "SKM-GN", "WAT-SC" 
 #' @param assay character, one of "METHYL" (RRBS) or "ATAC"
 #' @param scratchdir character, local directory in which to download data from 
-#'   Google Cloud Storage. Current working directory by default.
+#'   the MoTrPAC CDN. Current working directory by default.
 #'
-#' @return data frame. See [MotrpacRatTraining6mo::ATAC_DA] and [MotrpacRatTraining6mo::METHYL_DA] for details. 
+#' @return data frame. See [MotrpacRatTraining6moData::ATAC_DA] and [MotrpacRatTraining6moData::METHYL_DA] for details. 
 #' @export
 #'
 #' @examples
@@ -559,12 +559,12 @@ load_epigen_da = function(tissue, assay, scratchdir="."){
 
 #' Load raw METHYL data
 #' 
-#' Load METHYL raw data for a tissue from Google Cloud Storage. 
+#' Load METHYL raw data for a tissue from the MoTrPAC CDN. 
 #' See [MotrpacRatTraining6moData::METHYL_RAW_DATA] for more details. 
 #'
 #' @param tissue character, tissue abbreviation, one of "BAT", "HEART", "HIPPOC", "KIDNEY", "LIVER", "LUNG", "SKM-GN", "WAT-SC" 
 #' @param scratchdir character, local directory in which to download data from 
-#'   Google Cloud Storage. Current working directory by default.
+#'   the MoTrPAC CDN. Current working directory by default.
 #'
 #' @return named list of three items: 
 #' \describe{
@@ -580,7 +580,7 @@ load_epigen_da = function(tissue, assay, scratchdir="."){
 #' data = load_methyl_raw_data("SKM-GN", "/tmp")
 #' }
 load_methyl_raw_data = function(tissue, scratchdir = "."){
-  url = sprintf("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/epigen-rda/METHYL_%s_RAW_DATA.rda", tissue)
+  url = sprintf("https://dphqiv9oyjcoc.cloudfront.net/epigen-rda/METHYL_%s_RAW_DATA.rda", tissue)
   data = get_rdata_from_url(url = url, scratchdir = scratchdir)
   return(data)
 }
@@ -588,11 +588,11 @@ load_methyl_raw_data = function(tissue, scratchdir = "."){
 
 #' Load METHYL feature annotation 
 #' 
-#' Load METHYL feature annotation from Google Cloud Storage. 
-#' See [MotrpacRatTraining6mo::METHYL_FEATURE_ANNOT] for more details. 
+#' Load METHYL feature annotation from the MoTrPAC CDN. 
+#' See [MotrpacRatTraining6moData::METHYL_FEATURE_ANNOT] for more details. 
 #'
 #' @param scratchdir character, local directory in which to download data from 
-#'   Google Cloud Storage. Current working directory by default.
+#'   the MoTrPAC CDN. Current working directory by default.
 #'
 #' @return data frame. See [MotrpacRatTraining6moData::METHYL_FEATURE_ANNOT] for details. 
 #' @export
@@ -604,9 +604,9 @@ load_methyl_raw_data = function(tissue, scratchdir = "."){
 #' feature_annot = load_methyl_feature_annotation("/tmp")
 #' }
 #' 
-#' @source <https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/feature-annot/METHYL_FEATURE_ANNOT.rda> 
+#' @source <https://dphqiv9oyjcoc.cloudfront.net/feature-annot/METHYL_FEATURE_ANNOT.rda> 
 load_methyl_feature_annotation = function(scratchdir = "."){
-  fa = get_rdata_from_url(url = "https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/feature-annot/METHYL_FEATURE_ANNOT.rda",
+  fa = get_rdata_from_url(url = "https://dphqiv9oyjcoc.cloudfront.net/feature-annot/METHYL_FEATURE_ANNOT.rda",
                    scratchdir = scratchdir)
   return(fa)
 }
@@ -614,11 +614,11 @@ load_methyl_feature_annotation = function(scratchdir = "."){
 
 #' Load ATAC feature annotation 
 #' 
-#' Load ATAC feature annotation from Google Cloud Storage. 
-#' See [MotrpacRatTraining6mo::ATAC_FEATURE_ANNOT] for more details. 
+#' Load ATAC feature annotation from the MoTrPAC CDN. 
+#' See [MotrpacRatTraining6moData::ATAC_FEATURE_ANNOT] for more details. 
 #'
 #' @param scratchdir character, local directory in which to download data from 
-#'   Google Cloud Storage. Current working directory by default.
+#'   the MoTrPAC CDN. Current working directory by default.
 #'
 #' @return data frame. See [MotrpacRatTraining6moData::ATAC_FEATURE_ANNOT] for details. 
 #' @export
@@ -630,9 +630,9 @@ load_methyl_feature_annotation = function(scratchdir = "."){
 #' feature_annot = load_atac_feature_annotation("/tmp")
 #' }
 #' 
-#' @source <https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/feature-annot/ATAC_FEATURE_ANNOT.rda> 
+#' @source <https://dphqiv9oyjcoc.cloudfront.net/feature-annot/ATAC_FEATURE_ANNOT.rda> 
 load_atac_feature_annotation = function(scratchdir = "."){
-  fa = get_rdata_from_url(url = "https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/feature-annot/ATAC_FEATURE_ANNOT.rda",
+  fa = get_rdata_from_url(url = "https://dphqiv9oyjcoc.cloudfront.net/feature-annot/ATAC_FEATURE_ANNOT.rda",
                           scratchdir = scratchdir)
   return(fa)
 }
@@ -642,7 +642,7 @@ load_atac_feature_annotation = function(scratchdir = "."){
 #'
 #' @param assay `r assay()`
 #' @param scratchdir character, local directory in which to download data from 
-#'   Google Cloud Storage. Current working directory by default. Not used
+#'   the MoTrPAC CDN. Current working directory by default. Not used
 #'   if \code{assay} is "TRNSCRPT", "IMMUNO", or "METAB". 
 #'
 #' @seealso [MotrpacRatTraining6moData::FEATURE_TO_GENE],
@@ -667,23 +667,23 @@ load_atac_feature_annotation = function(scratchdir = "."){
 #' 
 load_feature_annotation = function(assay, scratchdir = "."){
   if(assay == "PROT"){
-    fa = get_file_from_url("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/feature-annot/PROT_FEATURE_ANNOT.txt", 
+    fa = get_file_from_url("https://dphqiv9oyjcoc.cloudfront.net/feature-annot/PROT_FEATURE_ANNOT.txt", 
                            scratchdir = scratchdir)
   }else if(assay == "PHOSPHO"){
-    fa = get_file_from_url("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/feature-annot/PHOSPHO_FEATURE_ANNOT.txt", 
+    fa = get_file_from_url("https://dphqiv9oyjcoc.cloudfront.net/feature-annot/PHOSPHO_FEATURE_ANNOT.txt", 
                            scratchdir = scratchdir)
   }else if(assay == "UBIQ"){
-    fa = get_file_from_url("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/feature-annot/UBIQ_FEATURE_ANNOT.txt", 
+    fa = get_file_from_url("https://dphqiv9oyjcoc.cloudfront.net/feature-annot/UBIQ_FEATURE_ANNOT.txt", 
                            scratchdir = scratchdir)
   }else if(assay == "ACETYL"){
-    fa = get_file_from_url("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/feature-annot/ACETYL_FEATURE_ANNOT.txt", 
+    fa = get_file_from_url("https://dphqiv9oyjcoc.cloudfront.net/feature-annot/ACETYL_FEATURE_ANNOT.txt", 
                            scratchdir = scratchdir)
   }else if(assay == "ATAC"){
     fa = load_atac_feature_annotation(scratchdir)
   }else if(assay == "METHYL"){
     fa = load_methyl_feature_annotation(scratchdir)
   }else if(assay == "TRNSCRPT"){
-    fa = get_file_from_url("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/feature-annot/TRNSCRPT_FEATURE_ANNOT.txt", 
+    fa = get_file_from_url("https://dphqiv9oyjcoc.cloudfront.net/feature-annot/TRNSCRPT_FEATURE_ANNOT.txt", 
                            scratchdir = scratchdir)
   }else if(assay == "IMMUNO"){
     message("Using FEATURE_TO_GENE_FILT and IMMUNO_NORM_DATA_FLAT")
@@ -707,10 +707,10 @@ load_feature_annotation = function(assay, scratchdir = "."){
 }
 
 
-#' Load RData from GCS
+#' Load RData from a URL
 #' 
 #' Function to download RData from the web. Intended to download
-#' epigenetic data from Google Cloud Storage but can be used for any public URL
+#' epigenetic data from the MoTrPAC content delivery network (CDN) but can be used for any public URL
 #' that points to an RData file.
 #'
 #' @param tissue `r tissue()`. Only used if \code{url} is NULL. 
@@ -743,14 +743,14 @@ load_feature_annotation = function(assay, scratchdir = "."){
 #' 
 #' # return DNA methylation feature annotation
 #' data = get_rdata_from_url(
-#'   url=paste0("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/",
+#'   url=paste0("https://dphqiv9oyjcoc.cloudfront.net/",
 #'              "epigen-rda/METHYL_FEATURE_ANNOT.rda"), 
 #'   scratchdir="/tmp"
 #' )
 #' 
 #' # return raw DNA methylation data for brown adipose
 #' data = get_rdata_from_url(
-#'   url=paste0("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/",
+#'   url=paste0("https://dphqiv9oyjcoc.cloudfront.net/",
 #'              "epigen-rda/METHYL_BAT_RAW_DATA.rda"), 
 #'   scratchdir="/tmp"
 #' )
@@ -768,7 +768,7 @@ get_rdata_from_url = function(tissue=NULL, assay=NULL, suffix=NULL, scratchdir="
   
   if(!is.null(assay)){
     if(!assay %in% c("ATAC","METHYL")){
-      warning("Only ATAC and METHYL data are currently available in GCS.")
+      warning("Only ATAC and METHYL data are currently available for download.")
     }
   }
   
@@ -792,8 +792,8 @@ get_rdata_from_url = function(tissue=NULL, assay=NULL, suffix=NULL, scratchdir="
     if(is.null(tissue) | is.null(assay) | is.null(suffix)){
       stop("If a URL is not provided, 'tissue', 'assay', and 'suffix' must be non-null.")
     }
-    gcs_bucket = "https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/epigen-rda"
-    url = sprintf("%s/%s_%s_%s.rda", gcs_bucket, assay, gsub("-","",tissue), suffix)
+    base_url = "https://dphqiv9oyjcoc.cloudfront.net/epigen-rda"
+    url = sprintf("%s/%s_%s_%s.rda", base_url, assay, gsub("-","",tissue), suffix)
   }
   
   local = sprintf("%s/%s", scratchdir, basename(url))
@@ -826,7 +826,7 @@ get_rdata_from_url = function(tissue=NULL, assay=NULL, suffix=NULL, scratchdir="
 #' 
 #' Load training or timewise metabolomics differential analysis results for a single tissue.
 #' For timewise results, load from [MotrpacRatTraining6moData::METAB_DA]. For training results, 
-#' load from GCS.  
+#' load from the MoTrPAC CDN.  
 #' These are the redundant, non-meta-analyzed differential analysis that were used as input for the
 #' metabolomics meta-analysis and meta-regression but not otherwise directly used in the manuscript.
 #' The differential analysis results provided by [MotrpacRatTraining6moData::METAB_DA_METAREG] are the 
@@ -872,11 +872,11 @@ load_metab_da = function(tissue, type="timewise", ...){
 }
 
 
-#' Load file from GCS
+#' Load a file from a URL
 #' 
 #' Function to download a text file from the web. 
 #' 
-#' @param url character, Google Cloud Storage URL, e.g., "https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/training-da/PHOSPHO/pass1b-06_t70-white-adipose_prot-ph_training-dea-fdr.txt"
+#' @param url character, file URL, e.g., "https://dphqiv9oyjcoc.cloudfront.net/training-da/PHOSPHO/pass1b-06_t70-white-adipose_prot-ph_training-dea-fdr.txt"
 #' @param scratchdir character, local directory in which to download data from 
 #'   the web. Current working directory by default. Downloaded files are deleted before returning the result. 
 #' @param return_data_table bool, whether to return a data table. If FALSE, return a data frame. FALSE by default. 
@@ -887,7 +887,7 @@ load_metab_da = function(tissue, type="timewise", ...){
 #'
 #' @examples
 #' # Get phosphoproteomics training differential analysis results for white adipose 
-#' res = get_file_from_url(paste0(c("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/",
+#' res = get_file_from_url(paste0(c("https://dphqiv9oyjcoc.cloudfront.net/",
 #'   "training-da/PHOSPHO/pass1b-06_t70-white-adipose_prot-ph_training-dea-fdr.txt"),collapse=""))
 get_file_from_url = function(url, scratchdir=".", return_data_table=FALSE){
   
@@ -964,7 +964,7 @@ filter_outliers = function(tissue=NULL, sex=NULL, outliers=MotrpacRatTraining6mo
 #' @param assays optional character vector of assay abbreviations, 
 #'   one of [MotrpacRatTraining6moData::ASSAY_ABBREV]
 #' @param include_epigen bool, whether to include the full ATAC or METHYL 
-#'   differential analysis results from Google Cloud Storage. 
+#'   differential analysis results from the MoTrPAC CDN. 
 #'   Only relevant if \code{assays} includes "ATAC" or "METHYL".
 #'   \code{FALSE} by default. 
 #' @param scratchdir character, local directory in which to download data from the web. 
@@ -1078,7 +1078,7 @@ combine_normalized_data = function(tissues = MotrpacRatTraining6moData::TISSUE_A
 #'   Use the upstream differential analysis results if \code{FALSE}.
 #'   \code{TRUE} by default. 
 #' @param include_epigen bool, whether to include the full ATAC or METHYL 
-#'   differential analysis results from Google Cloud Storage. 
+#'   differential analysis results from the MoTrPAC CDN. 
 #'   Only relevant if \code{assays} includes "ATAC" or "METHYL".
 #'   \code{FALSE} by default. 
 #' @param scratchdir character, local directory in which to download data from the web. 
@@ -1208,7 +1208,7 @@ combine_da_results = function(tissues = MotrpacRatTraining6moData::TISSUE_ABBREV
 #' 
 #' Load training summary statistics from differential analysis (DA) 
 #' that tests the effect of training on each feature within each sex. 
-#' Results are downloaded from a public Google Cloud Storage bucket. 
+#' Results are downloaded from the MoTrPAC CDN. 
 #'
 #' @param assay `r assay()`
 #' @param tissue `r tissue()`
@@ -1255,14 +1255,14 @@ load_training_da = function(assay, tissue, metareg=TRUE, ...){
   
   if(assay == "METAB"){
     if(metareg){
-      url = sprintf("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/training-da/%s/meta-regression/pass1b-06_%s_%s_training-dea-fdr.txt", assay, tissue_code, assay_code)
+      url = sprintf("https://dphqiv9oyjcoc.cloudfront.net/training-da/%s/meta-regression/pass1b-06_%s_%s_training-dea-fdr.txt", assay, tissue_code, assay_code)
     }else{
-      url = sprintf("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/training-da/%s/redundant/pass1b-06_%s_%s_training-dea-fdr.txt", assay, tissue_code, assay_code)
+      url = sprintf("https://dphqiv9oyjcoc.cloudfront.net/training-da/%s/redundant/pass1b-06_%s_%s_training-dea-fdr.txt", assay, tissue_code, assay_code)
     }
   }else if(assay == "IMMUNO"){
-    url = "https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/training-da/IMMUNO/pass1b-06_immunoassay_training-dea-fdr.txt"
+    url = "https://dphqiv9oyjcoc.cloudfront.net/training-da/IMMUNO/pass1b-06_immunoassay_training-dea-fdr.txt"
   }else{
-    url = sprintf("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/training-da/%s/pass1b-06_%s_%s_training-dea-fdr.txt", assay, tissue_code, assay_code)
+    url = sprintf("https://dphqiv9oyjcoc.cloudfront.net/training-da/%s/pass1b-06_%s_%s_training-dea-fdr.txt", assay, tissue_code, assay_code)
   }
   
   data = get_file_from_url(url, ...)

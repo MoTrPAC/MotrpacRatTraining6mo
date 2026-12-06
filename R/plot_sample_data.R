@@ -1,16 +1,24 @@
 #' Plot sample-level data for a feature
 #' 
 #' Plot normalized sample-level data for a single feature. 
-#' Points are mean values across samples in each group, 
-#' and error bars indicate standard deviations. 
+#' Small points are individual animals. Large points are group means, 
+#' and vertical bars span the mean plus or minus one standard deviation (SD).
+#' The number of animals in each group is shown under each week, and dashed lines 
+#' mark the mean of the sedentary controls. With \code{facet_by_sex = TRUE}, each sex 
+#' gets its own panel, a grey band marks the control mean plus or minus one SD, 
+#' and a dashed grey line shows the group means of the other sex.
+#' For training-regulated features, the subtitle gives the path of the feature 
+#' through the graphical states (see [MotrpacRatTraining6moData::GRAPH_STATES]).
 #'
 #' @param assay NULL or `r assay()`
 #' @param tissue NULL or `r tissue()`
 #' @param feature_ID NULL or `r feature_ID()` or metabolite RefMet ID  
 #' @param feature NULL or `r feature()`. If NULL, \code{assay}, \code{tissue}, and 
 #'   \code{feature_ID} must all be specified. 
-#' @param title character, plot title. By default, the plot ID is \code{feature}. 
-#'   If \code{add_gene_symbol = TRUE}, the gene symbol is also added to the plot title.
+#' @param title character, plot title. By default, the title gives the feature ID 
+#'   (or the gene symbol if \code{add_gene_symbol = TRUE}), the tissue and the assay, 
+#'   and the full \code{feature} is shown in the subtitle. 
+#'   If \code{title} is given and \code{add_gene_symbol = TRUE}, the gene symbol is added to it.
 #' @param add_gene_symbol bool, whether to add corresponding gene symbol to 
 #'   plot title. Default: FALSE
 #' @param facet_by_sex bool, whether to facet the plot by sex. If \code{TRUE},
@@ -21,7 +29,7 @@
 #' @param exclude_outliers bool, whether to exclude data from sample outliers. Default: TRUE
 #'   (see [MotrpacRatTraining6moData::OUTLIERS])
 #' @param add_adj_p bool, whether to include the training adjusted p-value (AKA selection FDR)
-#'   in the plot subtitle. Default: TRUE
+#'   in the plot subtitle. Default: FALSE
 #' @param ... additional arguments passed to [load_sample_data()]
 #'
 #' @return a [ggplot2::ggplot()] object or a data frame if \code{return_data = TRUE}
@@ -187,19 +195,7 @@ plot_feature_normalized_data = function(assay = NULL,
     }
     gene_symbol = feature_to_gene[feature_ID == FEATURE_ID, gene_symbol][1]
   }
-  
-  if(is.null(title)){
-    if(add_gene_symbol){
-      title = sprintf("%s (%s)", redundant_feature, gene_symbol)
-    }else{
-      title = redundant_feature
-    }
-  }else{
-    if(add_gene_symbol){
-      title = sprintf("%s (%s)", title, gene_symbol)
-    }
-  }
-  
+
   # melt
   value_cols = colnames(sample_level_data)[grepl("^[0-9]", colnames(sample_level_data))]
   melted_subset = data.table::melt(sample_level_data, 
@@ -235,95 +231,8 @@ plot_feature_normalized_data = function(assay = NULL,
     return(as.data.frame(bygroup))
   }
   
-  bygroup[,plot_group := sprintf("%s_%s", feature, sex)]
-  if(multiple_measurements){
-    if(!facet_by_sex){
-      g = ggplot2::ggplot(bygroup, ggplot2::aes(x=group, y=expr, group=plot_group, colour=sex)) +
-        ggplot2::geom_line(position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::geom_point(size=2, aes(shape=feature), position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::geom_errorbar(ggplot2::aes(ymin = expr-sd, ymax = expr+sd), width=0.2, position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::theme_classic() +
-        ggplot2::scale_colour_manual(values=c(female=MotrpacRatTraining6moData::SEX_COLORS[['F']],
-                                              male=MotrpacRatTraining6moData::SEX_COLORS[['M']])) +
-        ggplot2::labs(x='Time trained (weeks)', y='Normalized value', title=title) +
-        ggplot2::theme(plot.title = ggplot2::element_text(hjust=0.5, size=11),
-                       legend.title = ggplot2::element_blank(),
-                       plot.subtitle = ggplot2::element_text(hjust=0.5),
-                       legend.position = "top",
-                       panel.grid.major = ggplot2::element_blank(),
-                       panel.grid.minor = ggplot2::element_blank(),
-                       legend.margin = ggplot2::margin(t=-5, b=-5, unit="pt"),
-                       legend.spacing.y = ggplot2::unit(0, "pt"))  
-    }else{
-      g = ggplot2::ggplot(bygroup, ggplot2::aes(x=group, y=expr, group=plot_group)) +
-        ggplot2::geom_line(colour=MotrpacRatTraining6moData::TISSUE_COLORS[[TISSUE]],
-                           position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::geom_point(colour=MotrpacRatTraining6moData::TISSUE_COLORS[[TISSUE]], 
-                            aes(shape=feature), 
-                            position=ggplot2::position_dodge(width=0.3),
-                            size=2) +
-        ggplot2::geom_errorbar(aes(ymin = expr-sd, ymax = expr+sd), 
-                               width=0.2, 
-                               colour=MotrpacRatTraining6moData::TISSUE_COLORS[[TISSUE]], 
-                               position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::theme_classic() +
-        ggplot2::labs(x='Time trained (weeks)', y='Normalized value', title=title) +
-        ggplot2::theme(plot.title = ggplot2::element_text(hjust=0.5, size=11),
-                       legend.title = ggplot2::element_blank(),
-                       plot.subtitle = ggplot2::element_text(hjust=0.5), 
-                       legend.position = "top",
-                       panel.grid.major = ggplot2::element_blank(),
-                       panel.grid.minor = ggplot2::element_blank(),
-                       legend.margin = ggplot2::margin(t=-5, b=-5, unit="pt")) +
-        ggplot2::facet_wrap(~sex)
-    }
-  }else{
-    if(!facet_by_sex){
-      g = ggplot2::ggplot(bygroup, ggplot2::aes(x=group, y=expr, group=plot_group, colour=sex)) +
-        ggplot2::geom_line(position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::geom_point(position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::geom_errorbar(ggplot2::aes(ymin = expr-sd, ymax = expr+sd), width=0.2, position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::theme_classic() +
-        ggplot2::scale_colour_manual(values=c(female=MotrpacRatTraining6moData::SEX_COLORS[['F']],
-                                              male=MotrpacRatTraining6moData::SEX_COLORS[['M']])) +
-        ggplot2::labs(x='Time trained (weeks)', y='Normalized value', title=title) +
-        ggplot2::theme(plot.title = ggplot2::element_text(hjust=0.5, size=11),
-                       legend.title = ggplot2::element_blank(),
-                       plot.subtitle = ggplot2::element_text(hjust=0.5), 
-                       legend.position = "top",
-                       panel.grid.major = ggplot2::element_blank(),
-                       panel.grid.minor = ggplot2::element_blank(),
-                       legend.margin = ggplot2::margin(t=-5, b=-5, unit="pt"),
-                       legend.spacing.y = ggplot2::unit(0, "pt"))  
-    }else{
-      g = ggplot2::ggplot(bygroup, ggplot2::aes(x=group, y=expr, group=plot_group)) +
-        ggplot2::geom_line(colour=MotrpacRatTraining6moData::TISSUE_COLORS[[TISSUE]]) +
-        ggplot2::geom_point(colour=MotrpacRatTraining6moData::TISSUE_COLORS[[TISSUE]]) +
-        ggplot2::geom_errorbar(aes(ymin = expr-sd, ymax = expr+sd), width=0.2, colour=MotrpacRatTraining6moData::TISSUE_COLORS[[TISSUE]]) +
-        ggplot2::theme_classic() +
-        ggplot2::labs(x='Time trained (weeks)', y='Normalized value', title=title) +
-        ggplot2::theme(plot.title = ggplot2::element_text(hjust=0.5, size=11),
-                       legend.title = ggplot2::element_blank(),
-                       plot.subtitle = ggplot2::element_text(hjust=0.5), 
-                       legend.position = "none",
-                       panel.grid.major = ggplot2::element_blank(),
-                       panel.grid.minor = ggplot2::element_blank()) +
-        ggplot2::facet_wrap(~sex)
-    }
-  }
-    
-  if(scale_x_by_time){
-    g = g +
-      scale_x_discrete(limits=c('control','1w','2w','fill','4w',rep('fill',3), '8w'),
-                       labels=c('0','1','2','4','8'),
-                       breaks=c('control','1w','2w','4w','8w'))
-  }else{
-    g = g +
-      scale_x_discrete(limits=c('control','1w','2w','4w','8w'),
-                       labels=c('0','1','2','4','8'),
-                       breaks=c('control','1w','2w','4w','8w'))
-  }
-  
+  # training FDR for the subtitle
+  training_fdr = NULL
   if(add_adj_p){
     message("Adding differential analysis p-value...")
     if(use_feature){
@@ -337,13 +246,32 @@ plot_feature_normalized_data = function(assay = NULL,
                               add_adj_p = TRUE, 
                               return_data = TRUE)
     }
-
     if(!is.null(da)){
-      adj_p_value = min(unique(da$selection_fdr), na.rm=TRUE)
-      subtitle = sprintf("adj. p-value: %s", signif(adj_p_value, digits=2))
-      g = g + labs(subtitle = subtitle)
+      training_fdr = min(unique(da$selection_fdr), na.rm=TRUE)
     }
   }
+  
+  states = get_graph_states(FEATURE)
+  labels = feature_plot_labels(feature_label = redundant_feature,
+                               assay = ASSAY,
+                               tissue = TISSUE,
+                               feature_ID = sub("^[^;]*;[^;]*;", "", redundant_feature),
+                               gene_symbol = if(add_gene_symbol) gene_symbol else NULL,
+                               title = title,
+                               add_gene_symbol = add_gene_symbol,
+                               training_fdr = training_fdr,
+                               path = states$path)
+  
+  counts = subset_meta[, list(n = .N), by=.(sex, group, feature)]
+  groups = merge(bygroup, counts, by = c("sex", "group", "feature"))
+  data.table::setnames(groups, "expr", "mean")
+  
+  g = draw_normalized_data(animals = subset_meta[, list(sex, group, feature, value)],
+                           groups = groups,
+                           labels = labels,
+                           tissue = TISSUE,
+                           facet_by_sex = facet_by_sex,
+                           scale_x_by_time = scale_x_by_time)
   
   return(g)
 }
@@ -351,15 +279,25 @@ plot_feature_normalized_data = function(assay = NULL,
 #' Plot differential analysis results for a feature
 #' 
 #' Plot timewise differential analysis results for a single feature. 
-#' Points are log fold-changes, and error bars indicate standard errors. 
+#' Points are log2 fold-changes of each training group versus the sex-matched 
+#' sedentary controls (shaded column, "Ref."). Thick bars span plus or minus one 
+#' standard error (SE), and thin bars span the 95\% confidence interval (plus or minus 1.96 SE). 
+#' For training-regulated features, filled points mark the time points where the 
+#' feature is up- or down-regulated according to the graphical states 
+#' (see [MotrpacRatTraining6moData::GRAPH_STATES]), open points mark no change, 
+#' and the subtitle gives the path of the feature through the states. 
+#' Nominal timewise p-values below 0.05 are written next to the points.
+#' With \code{facet_by_sex = TRUE}, a dashed grey line shows the other sex.
 #'
 #' @param assay NULL or `r assay()`
 #' @param tissue NULL or `r tissue()`
 #' @param feature_ID NULL or `r feature_ID()` or metabolite RefMet ID 
 #' @param feature NULL or `r feature()`. If NULL, \code{assay}, \code{tissue}, and 
 #'   \code{feature_ID} must all be specified. 
-#' @param title character, plot title. By default, the plot ID is \code{feature}. 
-#'   If \code{add_gene_symbol = TRUE}, the gene symbol is also added to the plot title.
+#' @param title character, plot title. By default, the title gives the feature ID 
+#'   (or the gene symbol if \code{add_gene_symbol = TRUE}), the tissue and the assay, 
+#'   and the full \code{feature} is shown in the subtitle. 
+#'   If \code{title} is given and \code{add_gene_symbol = TRUE}, the gene symbol is added to it.
 #' @param add_gene_symbol bool, whether to add corresponding gene symbol to 
 #'   plot title. Default: FALSE 
 #' @param facet_by_sex bool, whether to facet the plot by sex. If \code{TRUE},
@@ -568,19 +506,6 @@ plot_feature_logfc = function(assay = NULL,
     multiple_measurements = TRUE
   }
 
-  # make title
-  if(is.null(title)){
-    if(add_gene_symbol){
-      title = sprintf("%s (%s)", redundant_feature, gene_symbol)
-    }else{
-      title = redundant_feature
-    }
-  }else{
-    if(add_gene_symbol){
-      title = sprintf("%s (%s)", title, gene_symbol)
-    }
-  }
-  
   # add logFC_se, if missing
   # this is the case for METHYL not in TRAINING_REGULATED_FEATURES
   if(any(is.na(curr_timewise_dea[,logFC_se]))){
@@ -611,98 +536,24 @@ plot_feature_logfc = function(assay = NULL,
     return(as.data.frame(res))
   }
 
-  if(multiple_measurements){
-    if(facet_by_sex){
-      g = ggplot2::ggplot(res, ggplot2::aes(y=logFC,x=comparison_group,group=paste0(tissue,feature),color=tissue))+
-        ggplot2::geom_point(size=2, aes(shape=dataset), position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::geom_line(position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::geom_errorbar(ggplot2::aes(ymin=logFC-logFC_se, ymax=logFC+logFC_se),
-                               width=0.2, 
-                               position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::theme_classic() +
-        ggplot2::geom_hline(yintercept = 0,linetype="dotted") +
-        ggplot2::facet_wrap(~sex) +
-        ggplot2::labs(title=title, x="Time trained (weeks)", y="Log fold-change") +
-        ggplot2::theme(plot.title = ggplot2::element_text(hjust=0.5),
-                       plot.subtitle = ggplot2::element_text(hjust=0.5),
-                       panel.grid.major = ggplot2::element_blank(),
-                       panel.grid.minor = ggplot2::element_blank(),
-                       legend.position = "top",
-                       legend.margin = ggplot2::margin(t=-5, b=-5, unit="pt"),
-                       legend.spacing.y = ggplot2::unit(0, "pt"),
-                       legend.title = ggplot2::element_blank()) +
-        ggplot2::scale_colour_manual(values=MotrpacRatTraining6moData::TISSUE_COLORS[names(MotrpacRatTraining6moData::TISSUE_COLORS) %in% res[,tissue]], name="Tissue")
-    }else{
-      g = ggplot2::ggplot(res, ggplot2::aes(y=logFC,x=comparison_group,group=paste0(tissue,sex,feature),color=sex))+
-        ggplot2::geom_point(size=2, aes(shape=dataset), position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::geom_line(position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::geom_errorbar(aes(ymin=logFC-logFC_se, ymax=logFC+logFC_se), width=0.2, position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::theme_classic() +
-        ggplot2::geom_hline(yintercept = 0,linetype="dotted") +
-        ggplot2::labs(title=title, x="Time trained (weeks)", y="Log fold-change") +
-        ggplot2::theme(plot.title = ggplot2::element_text(hjust=0.5),
-              plot.subtitle = ggplot2::element_text(hjust=0.5),
-              panel.grid.major = ggplot2::element_blank(),
-              panel.grid.minor = ggplot2::element_blank(),
-              legend.position = "top",
-              legend.margin = ggplot2::margin(t=-5, b=-5, unit="pt"),
-              legend.spacing.y = ggplot2::unit(0, "pt"),
-              legend.title = ggplot2::element_blank()) +
-        ggplot2::scale_colour_manual(values=MotrpacRatTraining6moData::SEX_COLORS[names(MotrpacRatTraining6moData::SEX_COLORS) %in% res[,sex]], name="Sex")
-    }
-  }else{
-    if(facet_by_sex){
-      g = ggplot2::ggplot(res, ggplot2::aes(y=logFC,x=comparison_group,group=paste0(tissue,feature),color=tissue))+
-        ggplot2::geom_point() +
-        ggplot2::geom_line() +
-        ggplot2::geom_errorbar(ggplot2::aes(ymin=logFC-logFC_se, ymax=logFC+logFC_se),width=0.2) +
-        ggplot2::theme_classic() +
-        ggplot2::geom_hline(yintercept = 0,linetype="dotted") +
-        ggplot2::facet_wrap(~sex) +
-        ggplot2::labs(title=title, x="Time trained (weeks)", y="Log fold-change") +
-        ggplot2::theme(plot.title = ggplot2::element_text(hjust=0.5),
-                       plot.subtitle = ggplot2::element_text(hjust=0.5),
-                       panel.grid.major = ggplot2::element_blank(),
-                       panel.grid.minor = ggplot2::element_blank(),
-                       legend.position = "none") +
-        ggplot2::scale_colour_manual(values=MotrpacRatTraining6moData::TISSUE_COLORS[names(MotrpacRatTraining6moData::TISSUE_COLORS) %in% res[,tissue]], name="Tissue")
-    }else{
-      g = ggplot2::ggplot(res, ggplot2::aes(y=logFC,x=comparison_group,group=paste0(tissue,sex,feature),color=sex))+
-        ggplot2::geom_point(position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::geom_line(position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::geom_errorbar(aes(ymin=logFC-logFC_se, ymax=logFC+logFC_se),width=0.2,position=ggplot2::position_dodge(width=0.3)) +
-        ggplot2::theme_classic() +
-        ggplot2::geom_hline(yintercept = 0,linetype="dotted") +
-        ggplot2::labs(title=title, x="Time trained (weeks)", y="Log fold-change") +
-        ggplot2::theme(plot.title = ggplot2::element_text(hjust=0.5),
-                       plot.subtitle = ggplot2::element_text(hjust=0.5),
-                       panel.grid.major = ggplot2::element_blank(),
-                       panel.grid.minor = ggplot2::element_blank(),
-                       legend.position = "top",
-                       legend.margin = ggplot2::margin(t=-5, b=-5, unit="pt"),
-                       legend.spacing.y = ggplot2::unit(0, "pt"),
-                       legend.title = ggplot2::element_blank()) +
-        ggplot2::scale_colour_manual(values=MotrpacRatTraining6moData::SEX_COLORS[names(MotrpacRatTraining6moData::SEX_COLORS) %in% res[,sex]])
-    }
-  }
-
-  if(add_adj_p){
-    subtitle = sprintf("adj. p-value: %s", signif(ADJ_P, digits=2))
-    g = g + labs(subtitle = subtitle)
-  }
-
-  if(scale_x_by_time){
-    g = g +
-      scale_x_discrete(limits=c('control','1w','2w','fill','4w',rep('fill',3), '8w'),
-                       labels=c('0','1','2','4','8'),
-                       breaks=c('control','1w','2w','4w','8w'))
-  }else{
-    g = g +
-      scale_x_discrete(limits=c('control','1w','2w','4w','8w'),
-                       labels=c('0','1','2','4','8'),
-                       breaks=c('control','1w','2w','4w','8w'))
-  }
-
+  states = get_graph_states(FEATURE)
+  labels = feature_plot_labels(feature_label = redundant_feature,
+                               assay = ASSAY,
+                               tissue = TISSUE,
+                               feature_ID = sub("^[^;]*;[^;]*;", "", redundant_feature),
+                               gene_symbol = if(add_gene_symbol) gene_symbol else NULL,
+                               title = title,
+                               add_gene_symbol = add_gene_symbol,
+                               training_fdr = if(add_adj_p) ADJ_P else NULL,
+                               path = states$path)
+  
+  g = draw_logfc(res = res,
+                 states = states,
+                 labels = labels,
+                 tissue = TISSUE,
+                 facet_by_sex = facet_by_sex,
+                 scale_x_by_time = scale_x_by_time)
+  
   return(g)
 }
 
@@ -710,6 +561,17 @@ plot_feature_logfc = function(assay = NULL,
 #' Plot feature trajectories 
 #' 
 #' Plot group means of a set of features from normalized sample-level data.
+#' 
+#' The figure has one panel per sex. Each thin grey line is one feature: its mean in
+#' each group (sedentary control and 1, 2, 4 and 8 weeks of training), 
+#' centered and scaled across the 10 sex-by-time groups by default. 
+#' The thick line is the average of all features, and the two bands contain 
+#' the middle 50% and 90% of features at each time point. 
+#' A dotted line marks the control average and a dashed grey line shows the 
+#' average of the other sex. When all features have the same graph state at a 
+#' time point (see [MotrpacRatTraining6moData::GRAPH_STATES]), a triangle at the top 
+#' shows it (pointing up for up-regulated, down for down-regulated; a dot for no change). 
+#' The subtitle gives the number of features by assay and tissue. 
 #' 
 #' @param features character vector of features to plot in the format 
 #'   '[MotrpacRatTraining6moData::ASSAY_ABBREV];[MotrpacRatTraining6moData::TISSUE_ABBREV];feature_ID'
@@ -721,7 +583,7 @@ plot_feature_logfc = function(assay = NULL,
 #'   which dramatically improves performance. 
 #' @param center bool, whether to center the trajectories. \code{TRUE} by default.
 #' @param scale bool, whether to scale the trajectories. \code{TRUE} by default.
-#' @param title optional character, plot title
+#' @param title optional character, plot title. Default: "Feature trajectories"
 #' @param return_data bool, whether to return the normalized sample-level data 
 #'   corresponding to \code{features} instead of a plot. \code{FALSE} by default. 
 #' @param scratchdir character, local directory in which to download data from the web. 
@@ -762,13 +624,6 @@ plot_feature_trajectories = function(features,
                                      title=NULL, 
                                      return_data=FALSE, 
                                      scratchdir="."){
-  
-  if(!requireNamespace("viridis", quietly = TRUE) | !requireNamespace("viridisLite", quietly = TRUE)){
-    stop(
-      "Packages 'viridis' and 'viridisLite' must be installed to run 'plot_feature_trajectories()'.",
-      call. = FALSE
-    )
-  }
   
   features = unique(features)
   
@@ -871,6 +726,9 @@ plot_feature_trajectories = function(features,
                     paste(missing, collapse="\n")))
   }
   
+  # features found, for the plot subtitle
+  features_found = unique(sample_level_data[,feature])
+  
   # handle duplicate row names 
   sample_level_data[,feature := paste0("feature", 1:nrow(sample_level_data))]
   
@@ -898,8 +756,6 @@ plot_feature_trajectories = function(features,
   if(center | scale){
     tmm_wide = as.data.frame(t(scale(t(tmm_wide), center=center, scale=scale)))
   }
-  ylab = "Normalized value"
-  
   tmm_wide = data.table::data.table(cbind(data.table(feature=rownames(tmm_wide)), tmm_wide))
   
   tmm_melt = data.table::melt(tmm_wide, id.vars="feature")
@@ -917,18 +773,14 @@ plot_feature_trajectories = function(features,
                 centroids=means))
   }
   
-  g = ggplot2::ggplot() +
-    ggplot2::geom_line(data=tmm_melt, alpha=0.5, ggplot2::aes(x=group, y=value, colour=log(ss), group=feature)) +
-    ggplot2::geom_line(data=means, ggplot2::aes(x=group, y=value, group=sex)) +
-    ggplot2::facet_wrap(~sex) +
-    ggplot2::theme_classic() +
-    ggplot2::scale_x_discrete(limits=c('control','1w','2w','fill','4w',rep('fill',3),'8w'),
-                              breaks=c('control','1w','2w','4w','8w'),
-                              labels=c('0','1','2','4','8')) +
-    ggplot2::labs(x='Time trained (weeks)', y=ylab, title=title) +
-    viridis::scale_color_viridis(direction = 1, option = "magma", guide='none') +
-    ggplot2::theme(panel.grid.major.y = ggplot2::element_blank(),
-                   panel.grid.minor.y = ggplot2::element_blank())
+  labels = trajectory_labels(features = features_found,
+                             title = title,
+                             center = center,
+                             scale = scale)
+  g = draw_trajectories(traj = tmm_melt,
+                        centroids = means,
+                        states = shared_graph_states(features_found),
+                        labels = labels)
   
   return(g)
 }

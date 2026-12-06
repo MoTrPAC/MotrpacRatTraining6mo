@@ -7,7 +7,7 @@
 limma_res_extract_se(limma_res, effect_col = "logFC", t_col = "t")
 }
 \arguments{
-\item{limma_res}{data frame returned by \code{\link[limma:toptable]{limma::topTable()}}}
+\item{limma_res}{data frame returned by \code{\link[limma:topTable]{limma::topTable()}}}
 
 \item{effect_col}{character, name of column containing the effect size}
 

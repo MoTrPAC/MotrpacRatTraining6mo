@@ -65,13 +65,13 @@ transcript_normalize_counts = function(tissue, min_cpm = 0.5, min_num_samples = 
 
 #' Filter and normalize raw ATAC-seq counts
 #' 
-#' Download raw counts from Google Cloud Storage and return the filtered and 
+#' Download raw counts from the MoTrPAC CDN and return the filtered and 
 #' quantile-normalized data. Alternatively, the user can provide a numeric
 #' data frame of raw ATAC-seq counts. 
 #'
 #' @param tissue `r tissue()`
 #' @param scratchdir character, local directory in which to download data from 
-#'   Google Cloud Storage. Current working directory by default. 
+#'   the MoTrPAC CDN. Current working directory by default. 
 #' @param n_samples integer, retain features with at least \code{min_count} counts in at least \code{n_samples} samples 
 #' @param min_count integer, retain features with at least \code{min_count} counts in at least \code{n_samples} samples 
 #' @param counts optional user-supplied numeric data frame or matrix where row names are 

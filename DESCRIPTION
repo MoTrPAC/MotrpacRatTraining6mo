@@ -2,7 +2,7 @@ Type: Package
 Package: MotrpacRatTraining6mo
 Title: Analysis of the MoTrPAC endurance exercise training data in
     6-month-old rats
-Version: 1.6.6
+Version: 1.7.0
 Authors@R: c(
     person("Nicole", "Gay", , "nicole.r.gay@gmail.com", role = c("cre", "aut")),
     person("David", "Amar", , "ddam.am@gmail.com", role = "aut"),
@@ -28,7 +28,7 @@ Imports:
     data.table,
     dplyr,
     edgeR,
-    ggplot2,
+    ggplot2 (>= 3.4.0),
     ggraph (>= 2.2.0),
     grid,
     igraph,
@@ -73,8 +73,6 @@ Suggests:
     rmarkdown,
     testthat (>= 3.0.0),
     tm,
-    viridis,
-    viridisLite,
     ggtree (>= 3.7.1),
     metafor,
     nloptr,
@@ -92,12 +90,13 @@ Remotes:
     YuLab-SMU/ggtree,
     nicolerg/ssGSEA2,
     cytoscape/RCy3,
-    plotrix/plotrix
+    plotrix/plotrix,
+    cran/repfdr
 Config/testthat/edition: 3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.2.3
 Depends: 
     MotrpacRatTraining6moData (>= 2.0.0),
     R (>= 2.10)
 LazyData: true
+Config/roxygen2/version: 8.1.2

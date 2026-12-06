@@ -29,7 +29,7 @@ Defaults to covariates that were used for the manuscript.}
 \item{return_normalized_data}{bool, whether to also return normalized data}
 
 \item{scratchdir}{character, local directory in which to download data from
-Google Cloud Storage. Current working directory by default.}
+the MoTrPAC CDN. Current working directory by default.}
 
 \item{outliers}{vector of viallabels to exclude from the returned data. Defaults
 to \code{\link[MotrpacRatTraining6moData]{OUTLIERS}$viallabel}}

@@ -16,7 +16,7 @@ atac_normalize_counts(
 \item{tissue}{character, tissue abbreviation, one of \link[MotrpacRatTraining6moData:TISSUE_ABBREV]{MotrpacRatTraining6moData::TISSUE_ABBREV}}
 
 \item{scratchdir}{character, local directory in which to download data from
-Google Cloud Storage. Current working directory by default.}
+the MoTrPAC CDN. Current working directory by default.}
 
 \item{n_samples}{integer, retain features with at least \code{min_count} counts in at least \code{n_samples} samples}
 
@@ -29,7 +29,7 @@ feature IDs and column names are sample identifiers}
 data frame where row names are feature_ID and column names are viallabel
 }
 \description{
-Download raw counts from Google Cloud Storage and return the filtered and
+Download raw counts from the MoTrPAC CDN and return the filtered and
 quantile-normalized data. Alternatively, the user can provide a numeric
 data frame of raw ATAC-seq counts.
 }
