@@ -16,7 +16,7 @@ get_peak_annotations(
 for ATAC only, data frame with row names as feature IDs in the format format 'chrom:start-end'}
 
 \item{species}{character, scientific name of the organism for which to create the
-Ensembl database with \code{\link[GenomicFeatures:makeTxDbFromEnsembl]{GenomicFeatures::makeTxDbFromEnsembl()}}}
+Ensembl database with \code{\link[txdbmaker:makeTxDbFromEnsembl]{txdbmaker::makeTxDbFromEnsembl()}}}
 
 \item{release}{integer, the Ensembl release to query.
 If set to NA, the current release is used.}

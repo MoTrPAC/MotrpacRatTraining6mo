@@ -73,6 +73,7 @@ Suggests:
     rmarkdown,
     testthat (>= 3.0.0),
     tm,
+    txdbmaker,
     ggtree (>= 3.7.1),
     metafor,
     nloptr,

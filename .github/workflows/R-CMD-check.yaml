@@ -26,5 +26,8 @@ jobs:
         with:
           extra-packages: any::rcmdcheck
           needs: check
+          # save the installed packages even when the check fails,
+          # so the next run does not install them again
+          cache: always
 
       - uses: r-lib/actions/check-r-package@v2

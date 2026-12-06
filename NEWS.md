@@ -35,10 +35,14 @@ models in `metab_meta_regression()` and `metabolite_meta_regression()` display c
 `ATAC_FEATURE_ANNOT` and `METHYL_FEATURE_ANNOT` point to `MotrpacRatTraining6moData`. The examples for
 `metab_meta_analysis()`, `metab_meta_regression()` and `forest_plot()` run only when `metafor` is installed.
 * The suggested package `repfdr` was archived on CRAN; it is now installed from its GitHub mirror, `cran/repfdr`.
+* `get_peak_annotations()` now builds the TxDb object with `txdbmaker::makeTxDbFromEnsembl()`.
+`makeTxDbFromEnsembl()` moved from `GenomicFeatures` to `txdbmaker`, and `GenomicFeatures` 1.64.0 (Bioconductor 3.23)
+no longer has it. `txdbmaker` was added to Suggests.
 * `LICENSE` now uses the two-line format that R requires. The full MIT license text is in `LICENSE.md`.
 * Documentation is generated with roxygen2 8.1.2. `R CMD check` passes with no notes.
 * Development: the `document` workflow uses `GITHUB_TOKEN` instead of an expired personal token,
-and all workflows use `actions/checkout@v7`.
+and all workflows use `actions/checkout@v7`. The `R-CMD-check` workflow saves the installed packages
+even when the check fails, so later runs do not install them again.
 
 # MotrpacRatTraining6mo 1.6.6 (2024-09-29)
 
