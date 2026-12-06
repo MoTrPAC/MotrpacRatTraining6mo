@@ -149,5 +149,31 @@ utils::globalVariables(
     "ptm_id_human_uniprot",
     "ptm_id_rat_refseq",
     "refseq",
-    "signed_logpval"
+    "signed_logpval",
+    ########################################### draw_normalized_data(), draw_logfc()
+    "ci_high",
+    "ci_low",
+    "fill_col",
+    "hjust",
+    "label",
+    "se_high",
+    "se_low",
+    "series",
+    ".N",
+    "sex_label",
+    "x",
+    "x_animal",
+    "x_base",
+    "x_lab",
+    "y",
+    ########################################### draw_trajectories(), draw_cluster_composition()
+    "level",
+    "n",
+    "q05",
+    "q25",
+    "q75",
+    "q95",
+    "text_col",
+    "xmax",
+    "xmin"
   ))

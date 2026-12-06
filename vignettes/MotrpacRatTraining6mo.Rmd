@@ -841,7 +841,7 @@ and/or omes for a given set of clusters, we can also use
 of training-regulated features in the gastrocnemius (lower leg skeletal
 muscle).
 
-```{r plot_features_per_cluster, fig.height=3, fig.width=9}
+```{r plot_features_per_cluster, fig.height=3.8, fig.width=10}
 # Get top 10 largest paths, nodes, edges in gastrocnemius
 # Exclude additional 8-week nodes
 clusters = extract_tissue_sets("SKM-GN", k=10, add_week8=FALSE)

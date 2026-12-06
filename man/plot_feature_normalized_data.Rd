@@ -29,8 +29,10 @@ plot_feature_normalized_data(
 \item{feature}{NULL or character, unique feature identifier in the format '\link[MotrpacRatTraining6moData:ASSAY_ABBREV]{MotrpacRatTraining6moData::ASSAY_ABBREV};\link[MotrpacRatTraining6moData:TISSUE_ABBREV]{MotrpacRatTraining6moData::TISSUE_ABBREV};feature_ID' only for training-regulated features at 5\% IHW FDR. For redundant differential features, 'feature_ID' is prepended with the specific platform to make unique identifiers. See \link[MotrpacRatTraining6moData:REPEATED_FEATURES]{MotrpacRatTraining6moData::REPEATED_FEATURES} for details.. If NULL, \code{assay}, \code{tissue}, and
 \code{feature_ID} must all be specified.}
 
-\item{title}{character, plot title. By default, the plot ID is \code{feature}.
-If \code{add_gene_symbol = TRUE}, the gene symbol is also added to the plot title.}
+\item{title}{character, plot title. By default, the title gives the feature ID
+(or the gene symbol if \code{add_gene_symbol = TRUE}), the tissue and the assay,
+and the full \code{feature} is shown in the subtitle.
+If \code{title} is given and \code{add_gene_symbol = TRUE}, the gene symbol is added to it.}
 
 \item{add_gene_symbol}{bool, whether to add corresponding gene symbol to
 plot title. Default: FALSE}
@@ -47,7 +49,7 @@ space the time points (0w, 1w, 2w, 4w, 8w) evenly. Default: TRUE}
 (see \link[MotrpacRatTraining6moData:OUTLIERS]{MotrpacRatTraining6moData::OUTLIERS})}
 
 \item{add_adj_p}{bool, whether to include the training adjusted p-value (AKA selection FDR)
-in the plot subtitle. Default: TRUE}
+in the plot subtitle. Default: FALSE}
 
 \item{...}{additional arguments passed to \code{\link[=load_sample_data]{load_sample_data()}}}
 }
@@ -57,8 +59,14 @@ or NULL if the data cannot be found
 }
 \description{
 Plot normalized sample-level data for a single feature.
-Points are mean values across samples in each group,
-and error bars indicate standard deviations.
+Small points are individual animals. Large points are group means,
+and vertical bars span the mean plus or minus one standard deviation (SD).
+The number of animals in each group is shown under each week, and dashed lines
+mark the mean of the sedentary controls. With \code{facet_by_sex = TRUE}, each sex
+gets its own panel, a grey band marks the control mean plus or minus one SD,
+and a dashed grey line shows the group means of the other sex.
+For training-regulated features, the subtitle gives the path of the feature
+through the graphical states (see \link[MotrpacRatTraining6moData:GRAPH_STATES]{MotrpacRatTraining6moData::GRAPH_STATES}).
 }
 \examples{
 # Plot a differential feature and add gene symbol

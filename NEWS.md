@@ -7,8 +7,29 @@ such as `get_rdata_from_url()`, `load_training_da()` and `ssGSEA2_wrapper()` (#5
 * Fix `metab_meta_regression()`, which failed with `metafor` 5 with the error
 "length of 'dimnames' [1] not equal to array extent". It now finds the type of each model by argument name
 instead of position. Only the table of model types (`meta_regression_models`) was affected.
-* Vignette: reformatted, with a new `plot_feature_normalized_data()` example. The plots now use `ggplot2`.
-Download links point to the CDN.
+* `plot_feature_normalized_data()` and `plot_feature_logfc()` draw redesigned figures.
+`plot_feature_normalized_data()` shows every animal, the group mean ± SD, the number of animals per group
+and the mean of the sedentary controls. With `facet_by_sex = TRUE` it also shows the control mean ± SD as a grey band
+and the group means of the other sex as a dashed line.
+`plot_feature_logfc()` shows ± 1 SE and the 95% confidence interval, fills the points where the graphical states
+(`GRAPH_STATES`) call the feature up- or down-regulated, and writes nominal p-values below 0.05 next to the points.
+In both, the title gives the tissue and assay, and the subtitle gives the training FDR (previously "adj. p-value")
+and the path of the feature through the graphical states. The arguments and the data returned with
+`return_data = TRUE` are unchanged. The x-axis is now continuous, so code that adds a discrete x scale to the
+returned plot needs to change. The package now requires `ggplot2` 3.4.0 or later.
+* `plot_feature_trajectories()` and `plot_features_per_cluster()` also draw redesigned figures.
+`plot_feature_trajectories()` draws each feature as a thin grey line and the average of all features with bands
+that contain the middle 50% and 90% of features. It also marks the control average, shows the average of the other sex
+as a dashed line and, when all features have the same graph state at a time point, shows that state.
+The subtitle gives the number of features by assay and tissue, and the y-axis label says that the values are
+z-scores (with the default `center = TRUE` and `scale = TRUE`). The lines are no longer coloured by distance
+to the average, so the function no longer needs `viridis` and `viridisLite`, which were removed from Suggests.
+`plot_features_per_cluster()` adds a panel with the graph states in each cluster name (for graph nodes, edges
+and paths), writes the number of features next to each bar and writes percentages inside the stacked bars.
+The arguments and the data returned by `plot_feature_trajectories(return_data = TRUE)` are unchanged.
+* Vignette: reformatted, with a new `plot_feature_normalized_data()` example. The three plots drawn with base R
+graphics in the vignette now use `ggplot2`. Download links point to the CDN.
+* The help page of `plot_feature_normalized_data()` now gives the correct default of `add_adj_p` (`FALSE`).
 * Help pages: braces now display in `bayesian_graphical_clustering()` and `extract_tissue_sets()`, and the lists of
 models in `metab_meta_regression()` and `metabolite_meta_regression()` display correctly. Links to `ATAC_DA`, `METHYL_DA`,
 `ATAC_FEATURE_ANNOT` and `METHYL_FEATURE_ANNOT` point to `MotrpacRatTraining6moData`. The examples for
