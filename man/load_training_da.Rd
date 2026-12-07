@@ -23,7 +23,7 @@ data frame, or data table with argument \code{return_data_table = TRUE}
 \description{
 Load training summary statistics from differential analysis (DA)
 that tests the effect of training on each feature within each sex.
-Results are downloaded from a public Google Cloud Storage bucket.
+Results are downloaded from the MoTrPAC CDN.
 }
 \examples{
 res = load_training_da("ACETYL", "HEART")

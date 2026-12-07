@@ -17,9 +17,9 @@ prepare_ptmsea_input(
 \arguments{
 \item{tissue}{character, tissue abbreviation, one of \link[MotrpacRatTraining6moData:TISSUE_ABBREV]{MotrpacRatTraining6moData::TISSUE_ABBREV}. Must be specified if cusotm \code{input} is not provided.}
 
-\item{fasta}{\link[Biostrings:XStringSet-class]{Biostrings::XStringSet} object returned from reading in
-a human protein FASTA file with \code{\link[Biostrings:XStringSet-io]{Biostrings::readAAStringSet()}}. Names of the
-\link[Biostrings:XStringSet-class]{Biostrings::XStringSet} object should be set to the human protein accession,
+\item{fasta}{\link[Biostrings:XStringSet]{Biostrings::XStringSet} object returned from reading in
+a human protein FASTA file with \code{\link[Biostrings:readAAStringSet]{Biostrings::readAAStringSet()}}. Names of the
+\link[Biostrings:XStringSet]{Biostrings::XStringSet} object should be set to the human protein accession,
 e.g., "Q96QG7". If not specified, the result of \code{\link[=load_uniprot_human_fasta]{load_uniprot_human_fasta()}} is used, which
 returns the version of the UniProt human protein FASTA used in the manuscript.}
 

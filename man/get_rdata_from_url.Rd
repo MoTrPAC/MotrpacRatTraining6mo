@@ -2,7 +2,7 @@
 % Please edit documentation in R/fetch_prep_data.R
 \name{get_rdata_from_url}
 \alias{get_rdata_from_url}
-\title{Load RData from GCS}
+\title{Load RData from a URL}
 \usage{
 get_rdata_from_url(
   tissue = NULL,
@@ -37,7 +37,7 @@ object saved in the RData file, optionally specified by \code{obj_name}
 }
 \description{
 Function to download RData from the web. Intended to download
-epigenetic data from Google Cloud Storage but can be used for any public URL
+epigenetic data from the MoTrPAC content delivery network (CDN) but can be used for any public URL
 that points to an RData file.
 }
 \details{
@@ -54,14 +54,14 @@ data = get_rdata_from_url(tissue="BAT", assay="METHYL", suffix="RAW_COUNTS", scr
 
 # return DNA methylation feature annotation
 data = get_rdata_from_url(
-  url=paste0("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/",
+  url=paste0("https://dphqiv9oyjcoc.cloudfront.net/",
              "epigen-rda/METHYL_FEATURE_ANNOT.rda"), 
   scratchdir="/tmp"
 )
 
 # return raw DNA methylation data for brown adipose
 data = get_rdata_from_url(
-  url=paste0("https://storage.googleapis.com/motrpac-rat-training-6mo-extdata/",
+  url=paste0("https://dphqiv9oyjcoc.cloudfront.net/",
              "epigen-rda/METHYL_BAT_RAW_DATA.rda"), 
   scratchdir="/tmp"
 )

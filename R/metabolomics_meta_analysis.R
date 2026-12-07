@@ -38,7 +38,7 @@
 #' 
 #' @export
 #' 
-#' @examples
+#' @examplesIf requireNamespace("metafor", quietly = TRUE)
 #' # Perform meta-analysis on gastrocnemius timewise summary statistics
 #' res = metab_meta_analysis("SKM-GN")
 metab_meta_analysis = function(tissue, input=NULL){

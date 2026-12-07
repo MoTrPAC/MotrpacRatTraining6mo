@@ -21,6 +21,15 @@ and the values must be features in the format
 \description{
 Plot number of features in each cluster and fractions of features that belong to each ome and tissue.
 }
+\details{
+Each row is a cluster, with the largest cluster at the top. If the cluster names are
+graph nodes, edges or paths (for example, "8w_F1_M1", "1w_F1_M1---2w_F1_M1" or
+"1w_F1_M1->2w_F1_M1->4w_F1_M1->8w_F1_M1"), the first panel shows the graph state of
+each sex at each time point in the cluster name: a red triangle pointing up for
+up-regulated, a blue triangle pointing down for down-regulated and a grey dot
+for no change. The next panels show the number of features and, when the clusters
+contain more than one ome or tissue, the percentage of features from each ome and tissue.
+}
 \examples{
 # Get top 10 largest paths, nodes, edges in gastrocnemius 
 # Exclude additional 8-week nodes

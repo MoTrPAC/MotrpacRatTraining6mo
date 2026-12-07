@@ -22,7 +22,7 @@ Worker function wrapped by \code{\link[=metab_meta_regression]{metab_meta_regres
 }
 \details{
 We try multiple models per analyte:
-\itemize{
+\describe{
 \item{Model 1:}{Two random effects factors if \code{platform} and \code{is_targeted} are not redundant. Default optimization.}
 \item{Model 2:}{Two random effects factors if \code{platform} and \code{is_targeted} are not redundant with alternative optimization.}
 \item{Model 3:}{\code{platform} and \code{is_targeted} are redundant. Use a single RE factor with default optimization.

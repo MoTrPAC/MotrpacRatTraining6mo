@@ -96,7 +96,7 @@ check_da_args = function(tissue, outfile, overwrite, outfile_is_rdata = TRUE){
 #' @param counts data table or data frame with columns 'chrom','start','end', and 'feature_ID' OR 
 #'   for ATAC only, data frame with row names as feature IDs in the format format 'chrom:start-end'
 #' @param species character, scientific name of the organism for which to create the 
-#'   Ensembl database with [GenomicFeatures::makeTxDbFromEnsembl()]
+#'   Ensembl database with [txdbmaker::makeTxDbFromEnsembl()]
 #' @param release integer, the Ensembl release to query. 
 #'   If set to NA, the current release is used.  
 #' @param txdb optional [GenomicFeatures::TxDb-class] object, in which case 
@@ -155,16 +155,16 @@ get_peak_annotations = function(counts, species="Rattus norvegicus", release=96,
   
   if(is.null(txdb)){
 
-    if (!requireNamespace("GenomicFeatures", quietly = TRUE) | !requireNamespace("RMariaDB", quietly = TRUE)){
+    if (!requireNamespace("txdbmaker", quietly = TRUE) | !requireNamespace("RMariaDB", quietly = TRUE)){
       stop(
-        "Packages 'GenomicFeatures' and 'RMariaDB' must be installed to generate a TxDb object with 'makeTxDbFromEnsembl()'.",
+        "Packages 'txdbmaker' and 'RMariaDB' must be installed to generate a TxDb object with 'makeTxDbFromEnsembl()'.",
         call. = FALSE
       )
     }
 
     # make TxDb object 
-    txdb = GenomicFeatures::makeTxDbFromEnsembl(organism=species,
-                                                release=release)
+    txdb = txdbmaker::makeTxDbFromEnsembl(organism=species,
+                                          release=release)
   }
   
   accepted_chrom = GenomeInfoDb::seqlevels(txdb)

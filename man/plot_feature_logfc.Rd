@@ -29,8 +29,10 @@ plot_feature_logfc(
 \item{feature}{NULL or character, unique feature identifier in the format '\link[MotrpacRatTraining6moData:ASSAY_ABBREV]{MotrpacRatTraining6moData::ASSAY_ABBREV};\link[MotrpacRatTraining6moData:TISSUE_ABBREV]{MotrpacRatTraining6moData::TISSUE_ABBREV};feature_ID' only for training-regulated features at 5\% IHW FDR. For redundant differential features, 'feature_ID' is prepended with the specific platform to make unique identifiers. See \link[MotrpacRatTraining6moData:REPEATED_FEATURES]{MotrpacRatTraining6moData::REPEATED_FEATURES} for details.. If NULL, \code{assay}, \code{tissue}, and
 \code{feature_ID} must all be specified.}
 
-\item{title}{character, plot title. By default, the plot ID is \code{feature}.
-If \code{add_gene_symbol = TRUE}, the gene symbol is also added to the plot title.}
+\item{title}{character, plot title. By default, the title gives the feature ID
+(or the gene symbol if \code{add_gene_symbol = TRUE}), the tissue and the assay,
+and the full \code{feature} is shown in the subtitle.
+If \code{title} is given and \code{add_gene_symbol = TRUE}, the gene symbol is added to it.}
 
 \item{add_gene_symbol}{bool, whether to add corresponding gene symbol to
 plot title. Default: FALSE}
@@ -58,7 +60,15 @@ or NULL if the data cannot be found
 }
 \description{
 Plot timewise differential analysis results for a single feature.
-Points are log fold-changes, and error bars indicate standard errors.
+Points are log2 fold-changes of each training group versus the sex-matched
+sedentary controls (shaded column, "Ref."). Thick bars span plus or minus one
+standard error (SE), and thin bars span the 95\\% confidence interval (plus or minus 1.96 SE).
+For training-regulated features, filled points mark the time points where the
+feature is up- or down-regulated according to the graphical states
+(see \link[MotrpacRatTraining6moData:GRAPH_STATES]{MotrpacRatTraining6moData::GRAPH_STATES}), open points mark no change,
+and the subtitle gives the path of the feature through the states.
+Nominal timewise p-values below 0.05 are written next to the points.
+With \code{facet_by_sex = TRUE}, a dashed grey line shows the other sex.
 }
 \examples{
 # Plot a differential feature and add gene symbol

@@ -47,6 +47,8 @@ If there were no repeated measurements for a feature, the input summary statisti
 are returned. \strong{These results were not used in the manuscript.}
 }
 \examples{
+\dontshow{if (requireNamespace("metafor", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 # Perform meta-analysis on gastrocnemius timewise summary statistics
 res = metab_meta_analysis("SKM-GN")
+\dontshow{\}) # examplesIf}
 }

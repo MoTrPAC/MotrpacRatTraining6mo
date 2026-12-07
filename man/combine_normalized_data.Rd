@@ -22,7 +22,7 @@ one of \link[MotrpacRatTraining6moData:TISSUE_ABBREV]{MotrpacRatTraining6moData:
 one of \link[MotrpacRatTraining6moData:ASSAY_ABBREV]{MotrpacRatTraining6moData::ASSAY_ABBREV}}
 
 \item{include_epigen}{bool, whether to include the full ATAC or METHYL
-differential analysis results from Google Cloud Storage.
+differential analysis results from the MoTrPAC CDN.
 Only relevant if \code{assays} includes "ATAC" or "METHYL".
 \code{FALSE} by default.}
 

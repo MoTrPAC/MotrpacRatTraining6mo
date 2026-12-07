@@ -31,7 +31,7 @@ which dramatically improves performance.}
 
 \item{scale}{bool, whether to scale the trajectories. \code{TRUE} by default.}
 
-\item{title}{optional character, plot title}
+\item{title}{optional character, plot title. Default: "Feature trajectories"}
 
 \item{return_data}{bool, whether to return the normalized sample-level data
 corresponding to \code{features} instead of a plot. \code{FALSE} by default.}
@@ -46,6 +46,17 @@ a \code{\link[ggplot2:ggplot]{ggplot2::ggplot()}} object if \code{return_data=FA
 Plot group means of a set of features from normalized sample-level data.
 }
 \details{
+The figure has one panel per sex. Each thin grey line is one feature: its mean in
+each group (sedentary control and 1, 2, 4 and 8 weeks of training),
+centered and scaled across the 10 sex-by-time groups by default.
+The thick line is the average of all features, and the two bands contain
+the middle 50\% and 90\% of features at each time point.
+A dotted line marks the control average and a dashed grey line shows the
+average of the other sex. When all features have the same graph state at a
+time point (see \link[MotrpacRatTraining6moData:GRAPH_STATES]{MotrpacRatTraining6moData::GRAPH_STATES}), a triangle at the top
+shows it (pointing up for up-regulated, down for down-regulated; a dot for no change).
+The subtitle gives the number of features by assay and tissue.
+
 Note that while features in the format
 '\link[MotrpacRatTraining6moData:ASSAY_ABBREV]{MotrpacRatTraining6moData::ASSAY_ABBREV};\link[MotrpacRatTraining6moData:TISSUE_ABBREV]{MotrpacRatTraining6moData::TISSUE_ABBREV};feature_ID'
 are only given for training-regulated features in the data objects provided by

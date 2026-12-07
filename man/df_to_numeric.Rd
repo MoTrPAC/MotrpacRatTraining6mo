@@ -18,7 +18,7 @@ numeric data frame
 \description{
 Set row names and remove all non-numeric columns. This is useful for
 reformatting data objects in \code{MotrpacRatTraining6moData},
-e.g., \link[MotrpacRatTraining6moData:PROT_NORM_DATA]{MotrpacRatTraining6moData::PROT_HEART_NORM_DATA}
+e.g., \link[MotrpacRatTraining6moData:PROT_HEART_NORM_DATA]{MotrpacRatTraining6moData::PROT_HEART_NORM_DATA}
 }
 \examples{
 df = MotrpacRatTraining6moData::PROT_HEART_NORM_DATA

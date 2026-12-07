@@ -10,7 +10,7 @@ load_feature_annotation(assay, scratchdir = ".")
 \item{assay}{character, assay abbreviation, one of \link[MotrpacRatTraining6moData:ASSAY_ABBREV]{MotrpacRatTraining6moData::ASSAY_ABBREV}}
 
 \item{scratchdir}{character, local directory in which to download data from
-Google Cloud Storage. Current working directory by default. Not used
+the MoTrPAC CDN. Current working directory by default. Not used
 if \code{assay} is "TRNSCRPT", "IMMUNO", or "METAB".}
 }
 \value{
